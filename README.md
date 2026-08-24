@@ -1,65 +1,45 @@
 # 👑 Cung Trời Hóa Lạc - Hệ Thống Quản Lý Thiên Đình
 
-> *Giao diện quản lý tối cao dành riêng cho Ngọc Đế để điều phối thời tiết toàn cầu.*
+> *Cổng đăng nhập tối cao và hệ thống điều hành thời tiết toàn cầu dành riêng cho Ngọc Đế.*
 
-[![GitHub Pages](https://img.shields.io/badge/Status-Online-success?style=for-the-badge&logo=github)](https://pages.github.com/)
-[![Tech Stack](https://img.shields.io/badge/Tech-HTML5%20%7C%20TailwindCSS%20%7C%20JS-blue?style=for-the-badge)](https://developer.mozilla.org/)
-[![Mobile Ready](https://img.shields.io/badge/Editor-Acode%20%7C%20Trebedit-orange?style=for-the-badge)](https://github.com)
+[![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=flat&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
+[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+[![Status](https://img.shields.io/badge/Status-Hòa_Bình-success?style=flat)]()
 
 ---
 
 ## ✨ Giới Thiệu Dự Án
 
-**Cung Trời Hóa Lạc** là một ứng dụng web giả lập tối cao được thiết kế giao diện theo phong cách huyền ảo, huyền bí. Hệ thống cho phép người tối cao (Ngọc Đế) đăng nhập vào không gian Thiên Đình để trực tiếp ban phát các phép thuật thời tiết và quản lý lãnh thổ trên toàn cầu.
-
-Dự án được tối ưu hóa hoàn hảo cho việc lập trình và chỉnh sửa trực tiếp trên thiết bị di động thông qua **Acode**, **Trebedit**, và sẵn sàng xuất bản lên **GitHub Pages**.
+**Cung Trời Hóa Lạc** là một ứng dụng web giả tưởng mang phong cách thần thoại kết hợp giao diện tối giản hiện đại (Dark Mode & Hoàng gia). Dự án cho phép người dùng đóng vai Ngọc Đế để giám sát, điều phối thời tiết (Mưa, Gió, Bão, Sấm Sét) và ban hành sắc lệnh đến **195 quốc gia** trên toàn thế giới một cách trực quan và sinh động.
 
 ---
 
-## 🚀 Tính Năng Chính
+## 🚀 Tính Năng Nổi Bật
 
-* **🔐 Cổng Đăng Nhập Độc Quyền:** Hệ thống bảo mật một tài khoản duy nhất dành cho Ngọc Đế.
-* **⚡ Phép Tùy Chỉnh Thời Tiết:** Kêu gọi các thế lực thiên nhiên tùy ý:
-  * 🌧️ Triệu Hồi Mưa
-  * 💨 Thổi Gió Lốc
-  * 🌪️ Tạo Bão Lớn
-  * ⚡ Sấm Sét Kinh Thiên
-* **🌍 Quản Lý 195 Quốc Gia:** Danh sách tích hợp sẵn toàn bộ 195 quốc gia trên thế giới kèm theo:
-  * Ô tìm kiếm nhanh quốc gia.
-  * Tính năng Chọn Tất Cả / Bỏ Chọn nhanh chóng.
-  * Nút ban hành sắc lệnh giáng thời tiết xuống các vùng đã chọn.
-* **📱 Thiết Kế Responsive:** Giao diện đẹp mắt, tương thích hoàn hảo từ màn hình điện thoại di động đến máy tính để bàn nhờ **Tailwind CSS**.
-
----
-
-## 🔑 Thông Tin Đăng Nhập Thiên Đình
-
-Để truy cập vào hệ thống quản lý, sử dụng thông tin xác thực sau:
-
-* **Tài khoản:** `*********`
-* **Mật khẩu:** `**********`
+* **🌌 Màn Hình Đăng Nhập Huyền Áo:** Tích hợp hiệu ứng sao băng (*Shooting Stars*) chuyển động ngẫu nhiên mượt mà bằng CSS Keyframes.
+* **⚡ Phép Thuật Thời Tiết Toàn Cầu:** Kích hoạt nhanh các hình thái thời tiết như Triệu Hồi Mưa, Thổi Gió Lốc, Tạo Bão Lớn và Sấm Sét Kinh Thiên.
+* **🌍 Quản Lý 195 Quốc Gia:** 
+  * Tìm kiếm và lọc tên quốc gia theo thời gian thực (Real-time filter).
+  * Tính năng chọn tất cả / bỏ chọn linh hoạt.
+  * Thống kê số lượng vùng lãnh thổ được chọn để chuẩn bị ban hành sắc lệnh.
+* **🎨 Giao Diện Tối Ưu:** Sử dụng Tailwind CSS qua CDN, kết hợp phông chữ cổ điển *Cinzel* mang lại cảm giác quyền uy, trang trọng.
 
 ---
 
 ## 🛠️ Công Nghệ Sử Dụng
 
-* **HTML5:** Khung sườn cấu trúc giao diện.
-* **Tailwind CSS (CDN):** Thiết kế kiểu dáng, bố cục hiện đại, trực quan.
-* **Vanilla JavaScript:** Xử lý logic đăng nhập, điều phối thời tiết và bộ lọc 195 quốc gia động.
+* **Markup:** HTML5
+* **Styling:** Tailwind CSS
+* **Scripting:** Vanilla JavaScript (ES6+)
+* **Typography:** Google Fonts (`Cinzel`, `Inter`)
 
 ---
 
-## 📦 Hướng Dẫn Cài Đặt & Triển Khai (GitHub / Acode)
+## 📦 Hướng Dẫn Cài Đặt & Sử Dụng
 
-1. **Tạo Repository trên GitHub:** Tạo một kho lưu trữ mới (ví dụ: `cung-troi-hoa-lac`).
-2. **Thêm tệp nguồn:** Tải tệp `index.html` của bạn lên nhánh chính (`main` hoặc `master`).
-3. **Kích hoạt GitHub Pages:**
-   * Vào **Settings** của repository -> Chọn **Pages**.
-   * Tại mục **Build and deployment**, chọn nguồn là **Deploy from a branch** và chọn nhánh `main` (hoặc `master`), thư mục `/ (root)`.
-   * Nhấn **Save** và chờ vài giây để hệ thống xuất bản đường link website của bạn.
+Dự án hoàn toàn tĩnh (Static Web), không cần cài đặt môi trường phức tạp hay Node.js.
 
----
-
-<p align="center">
-  <b>© 2026 - Cung Trời Hóa Lạc. Bản quyền thuộc về Ngọc Đế tối cao.</b>
-</p>
+1. **Sao chép kho lưu trữ (Clone repository):**
+   ```bash
+   git clone [https://github.com/TênTàiKhoảnCủaBạn/cung-troi-hoa-lac.git](https://github.com/TênTàiKhoảnCủaBạn/cung-troi-hoa-lac.git)
