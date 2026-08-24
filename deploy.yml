@@ -1,20 +1,16 @@
-name: Triển Khai Cung Trời Hóa Lạc Lên GitHub Pages
+name: Deploy Cung Trời Hóa Lạc to GitHub Pages
 
 on:
-  # Tự động kích hoạt khi có lệnh đẩy (push) lên nhánh chính (main)
   push:
-    branches: ["main"] # Nếu nhánh của bạn là master, hãy đổi "main" thành "master"
+    branches: ["main"] # Thay đổi thành "master" nếu nhánh chính của bạn tên là master
 
-  # Cho phép bạn bấm nút chạy thủ công từ tab "Actions" trên GitHub
-  workflow_dispatch:
-
-# Phân quyền cần thiết cho GITHUB_TOKEN để ghi lên GitHub Pages
+# Thiết lập quyền hạn cần thiết cho GitHub Actions để tương tác với GitHub Pages
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# Tránh xung đột nếu có nhiều lệnh đẩy cùng lúc
+# Tránh xung đột khi có nhiều commit đẩy lên liên tiếp
 concurrency:
   group: "pages"
   cancel-in-progress: true
@@ -26,17 +22,18 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Tải mã nguồn từ Repository
+      - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Thiết lập môi trường GitHub Pages
+      - name: Setup Pages
         uses: actions/configure-pages@v4
 
-      - name: Đóng gói tệp tĩnh (index.html)
+      - name: Upload static artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: '.' # Thư mục gốc chứa tệp index.html
+          # Vì dự án là file index.html nằm ngay ở thư mục gốc nên dùng đường dẫn '.'
+          path: '.'
 
-      - name: Tiến hành Triển Khai Thiên Đình
+      - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
