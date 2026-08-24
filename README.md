@@ -36,8 +36,8 @@ Dự án được tối ưu hóa hoàn hảo cho việc lập trình và chỉnh
 
 Để truy cập vào hệ thống quản lý, sử dụng thông tin xác thực sau:
 
-* **Tài khoản:** `KhangPanh68`
-* **Mật khẩu:** `51007Panh`
+* **Tài khoản:** `*********`
+* **Mật khẩu:** `**********`
 
 ---
 
