@@ -16,13 +16,43 @@
         .gold-border {
             border: 1px solid rgba(234, 179, 8, 0.3);
         }
+
+        /* Hiệu ứng sao băng sắc nét */
+        @keyframes shootingStar {
+            0% {
+                transform: translateX(0) translateY(0) rotate(-45deg);
+                opacity: 0;
+            }
+            15% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(-450px) translateY(450px) rotate(-45deg);
+                opacity: 0;
+            }
+        }
+
+        .shooting-star {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(90deg, rgba(255,255,255,1), rgba(234,179,8,0.9), transparent);
+            border-radius: 9999px;
+            filter: drop-shadow(0 0 4px rgba(234, 179, 8, 0.8));
+            pointer-events: none;
+            opacity: 0;
+        }
     </style>
 </head>
 <body class="bg-celestial text-slate-100 min-h-screen flex flex-col">
 
-    <!-- MÀN HÌNH ĐĂNG NHẬP -->
-    <div id="login-screen" class="flex-1 flex items-center justify-center p-4">
-        <div class="w-full max-w-md bg-slate-900/80 backdrop-blur-md p-8 rounded-2xl gold-border shadow-2xl">
+    <!-- MÀN HÌNH ĐĂNG NHẬP (CÓ HIỆU ỨNG SAO BĂNG) -->
+    <div id="login-screen" class="flex-1 flex items-center justify-center p-4 relative overflow-hidden">
+        
+        <!-- Vùng chứa sao băng bay -->
+        <div id="stars-container" class="absolute inset-0 pointer-events-none z-0"></div>
+
+        <!-- Khung Form Đăng Nhập -->
+        <div class="w-full max-w-md bg-slate-900/85 backdrop-blur-md p-8 rounded-2xl gold-border shadow-2xl z-10 relative">
             <div class="text-center mb-8">
                 <span class="text-4xl">👑</span>
                 <h1 class="celestial-font text-2xl font-bold text-amber-400 mt-2 tracking-wider">CUNG TRỜI HÓA LẠC</h1>
@@ -125,8 +155,36 @@
         </main>
     </div>
 
-    <!-- JavaScript Xử Lý Logic -->
+    <!-- JavaScript Xử Lý Logic & Hiệu Ứng Sao Băng -->
     <script>
+        // Tạo hiệu ứng sao băng ngẫu nhiên khi vào trang
+        function initShootingStars() {
+            const container = document.getElementById("stars-container");
+            const starCount = 12; // Số lượng sao băng xuất hiện
+
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement("div");
+                star.className = "shooting-star";
+                
+                // Random vị trí, kích thước và thời gian bay
+                const topPos = Math.random() * 80; // Trải đều từ trên xuống
+                const leftPos = Math.random() * 50 + 50; // Lệch về phía bên phải màn hình
+                const width = Math.random() * 80 + 50; // Độ dài vệt sao băng (50px - 130px)
+                const duration = Math.random() * 2.5 + 1.5; // Tốc độ bay (1.5s - 4s)
+                const delay = Math.random() * 5; // Thời gian chờ trước khi bay lại
+
+                star.style.top = `${topPos}%`;
+                star.style.left = `${leftPos}%`;
+                star.style.width = `${width}px`;
+                star.style.animation = `shootingStar ${duration}s ease-in-out ${delay}s infinite`;
+
+                container.appendChild(star);
+            }
+        }
+
+        // Chạy khởi tạo sao băng khi tải trang
+        window.addEventListener("DOMContentLoaded", initShootingStars);
+
         // Danh sách 195 quốc gia tiêu chuẩn
         const countriesList = [
             "Afghanistan", "Albania", "Algeria", "Andorra", "Angola", "Antigua và Barbuda", "Argentina", "Armenia", "Australia", "Áo", 
@@ -156,7 +214,7 @@
             const grid = document.getElementById("country-grid");
             grid.innerHTML = "";
             
-            countriesList.forEach((country, index) => {
+            countriesList.forEach((country) => {
                 if (country.toLowerCase().includes(filterText.toLowerCase())) {
                     const label = document.createElement("label");
                     label.className = "flex items-center space-x-2 p-2 rounded-lg hover:bg-slate-900 cursor-pointer text-xs text-slate-300 transition-colors";
