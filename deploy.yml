@@ -1,39 +1,49 @@
-name: Deploy Cung Trời Hóa Lạc to GitHub Pages
+name: Deploy GitHub Pages 2026
 
 on:
   push:
-    branches: ["main"] # Thay đổi thành "master" nếu nhánh chính của bạn tên là master
+    branches:
+      - main
+  workflow_dispatch:
 
-# Thiết lập quyền hạn cần thiết cho GitHub Actions để tương tác với GitHub Pages
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# Tránh xung đột khi có nhiều commit đẩy lên liên tiếp
 concurrency:
-  group: "pages"
+  group: github-pages
   cancel-in-progress: true
 
 jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Prepare static website
+        run: |
+          mkdir -p _site
+          cp index.html _site/index.html
+          if [ -f README.md ]; then cp README.md _site/README.md; fi
+          if [ -d assets ]; then cp -R assets _site/assets; fi
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
   deploy:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+    needs: build
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Setup Pages
-        uses: actions/configure-pages@v4
-
-      - name: Upload static artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          # Vì dự án là file index.html nằm ngay ở thư mục gốc nên dùng đường dẫn '.'
-          path: '.'
-
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
