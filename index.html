@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cung Trời Hóa Lạc | Thiên Đình Ultra</title>
-    <meta name="theme-color" content="#090a0f">
-    <meta name="description" content="Cổng quản trị Cung Trời Hóa Lạc – giao diện Thiên Đình Ultra.">
+    <title>Cung Trời Hóa Lạc | ULTRA 10.0</title>
+    <meta name="theme-color" content="#07111f">
+    <meta name="description" content="Cổng quản trị Cung Trời Hóa Lạc – ULTRA 10.0 MAX Celestial Sovereign Edition."><meta name="application-version" content="ULTRA 10.0 MAX">
     <!-- Sử dụng Tailwind CSS để tối ưu giao diện nhanh chóng, đẹp mắt -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -45,7 +45,12 @@
         }
 
         /* THIÊN ĐÌNH ULTRA – responsive, high-contrast interface */
-        :root { color-scheme: dark; }
+        :root { color-scheme: dark; --ultra-accent:#eab308; }
+        .reduced-motion *, .reduced-motion *::before, .reduced-motion *::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+        .feature-action { border-color: color-mix(in srgb, var(--ultra-accent) 45%, transparent); }
+        #feature-content { overflow-wrap:anywhere; }
+        #feature-panel { max-width:100%; }
+        @media (max-width:640px) { .feature-tile { min-height:118px; padding:13px; } }
         * { box-sizing: border-box; }
         body {
             background:
@@ -78,41 +83,518 @@
         .feature-action { border:1px solid rgba(234,179,8,.3); background:rgba(234,179,8,.1); color:#fde68a; border-radius:10px; padding:9px 12px; font-size:12px; font-weight:700; }
         .feature-field { width:100%; background:#080d18; border:1px solid #334155; border-radius:10px; padding:10px 12px; color:#f8fafc; }
 
+
+        /* LOGIN THIÊN ĐÌNH HD – lớp trình bày nâng cấp */
+        #login-screen {
+            isolation:isolate;
+            background:
+              radial-gradient(ellipse at 50% 42%, rgba(232,184,73,.13), transparent 34%),
+              radial-gradient(ellipse at 12% 85%, rgba(28,92,160,.20), transparent 38%),
+              linear-gradient(135deg,#03050b 0%,#101827 48%,#05070e 100%);
+        }
+        #login-screen::before, #login-screen::after {
+            content:""; position:absolute; inset:-25%; pointer-events:none; z-index:0;
+        }
+        #login-screen::before {
+            background:conic-gradient(from 0deg at 50% 50%,transparent 0 28%,rgba(245,190,70,.07) 34%,transparent 42% 68%,rgba(92,150,220,.06) 76%,transparent 84% 100%);
+            filter:blur(34px); animation:celestialTurn 36s linear infinite;
+        }
+        #login-screen::after {
+            background:radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.55) 100%);
+        }
+        @keyframes celestialTurn { to { transform:rotate(360deg); } }
+        @keyframes panelRise { from { opacity:0; transform:translateY(24px) scale(.985); } to { opacity:1; transform:translateY(0) scale(1); } }
+        @keyframes crownPulse { 0%,100% { filter:drop-shadow(0 0 8px rgba(250,204,21,.25)); transform:translateY(0); } 50% { filter:drop-shadow(0 0 22px rgba(250,204,21,.8)); transform:translateY(-3px); } }
+        @keyframes goldSweep { 0% { background-position:0% 50%; } 100% { background-position:200% 50%; } }
+        @keyframes inputAura { 0%,100% { box-shadow:0 0 0 1px rgba(234,179,8,.08),0 0 0 rgba(234,179,8,0); } 50% { box-shadow:0 0 0 1px rgba(234,179,8,.2),0 0 18px rgba(234,179,8,.08); } }
+        .login-hd-card { position:relative; overflow:hidden; border:1px solid rgba(245,190,70,.42); border-radius:26px; background:linear-gradient(150deg,rgba(19,27,43,.96),rgba(5,9,18,.97)); box-shadow:0 30px 100px rgba(0,0,0,.62),0 0 55px rgba(234,179,8,.10),inset 0 1px rgba(255,255,255,.06); animation:panelRise .8s cubic-bezier(.2,.8,.2,1) both; }
+        .login-hd-card::before { content:""; position:absolute; inset:0 0 auto; height:2px; background:linear-gradient(90deg,transparent,#fff0ad,#d69b24,#fff0ad,transparent); background-size:200% 100%; animation:goldSweep 5s linear infinite; }
+        .login-hd-card::after { content:""; position:absolute; width:260px;height:260px;right:-150px;top:-150px;border:1px solid rgba(245,190,70,.18);border-radius:50%;box-shadow:0 0 0 22px rgba(245,190,70,.025),0 0 0 44px rgba(245,190,70,.02);pointer-events:none; }
+        .login-crown { display:inline-flex; width:76px;height:76px;align-items:center;justify-content:center;border-radius:24px;border:1px solid rgba(245,190,70,.35);background:linear-gradient(145deg,rgba(234,179,8,.2),rgba(15,23,42,.65));font-size:38px;animation:crownPulse 3.2s ease-in-out infinite; }
+        .login-title { color:#ffe9a3; text-shadow:0 2px 22px rgba(245,190,70,.22); letter-spacing:.11em; }
+        .login-subtitle { color:#a8b2c4; letter-spacing:.19em; }
+        .login-field-wrap { position:relative; }
+        .login-field-wrap .login-symbol { position:absolute;left:15px;top:50%;transform:translateY(-50%);font-size:17px;opacity:.8;pointer-events:none; }
+        .login-field { padding:15px 48px 15px 45px !important; min-height:54px; border-radius:14px !important; border:1px solid rgba(148,163,184,.28) !important; background:linear-gradient(120deg,rgba(2,6,15,.95),rgba(13,20,34,.92)) !important; box-shadow:inset 0 1px 5px rgba(0,0,0,.35); transition:border-color .25s,box-shadow .25s,transform .25s; }
+        .login-field:focus { border-color:#f2c65d !important; box-shadow:0 0 0 3px rgba(234,179,8,.13),0 0 25px rgba(234,179,8,.12),inset 0 1px 5px rgba(0,0,0,.35) !important; transform:translateY(-1px); }
+        .login-field.has-value { border-color:rgba(234,179,8,.5) !important; animation:inputAura 2.5s ease-in-out infinite; }
+        .login-field-wrap.is-focused .login-symbol { opacity:1;filter:drop-shadow(0 0 7px rgba(250,204,21,.8)); }
+        .login-submit { position:relative;overflow:hidden;border:1px solid rgba(255,239,180,.35);border-radius:14px;font-weight:900;letter-spacing:.13em;background:linear-gradient(105deg,#a96c12,#f4ca62 38%,#ffe9a2 50%,#d99c2c 68%,#9b610f);background-size:220% 100%;box-shadow:0 10px 30px rgba(190,130,25,.22),inset 0 1px rgba(255,255,255,.35);transition:transform .2s,filter .2s;}
+        .login-submit:hover { background-position:100% 50%;transform:translateY(-2px);filter:brightness(1.08); }
+        .login-submit:active { transform:scale(.985); }
+        .login-submit::after { content:"";position:absolute;top:-80%;left:-35%;width:22%;height:260%;transform:rotate(25deg);background:rgba(255,255,255,.35);filter:blur(8px);transition:left .65s; }
+        .login-submit:hover::after { left:120%; }
+        .login-divider { height:1px;background:linear-gradient(90deg,transparent,rgba(245,190,70,.35),transparent); }
+        .login-status-dot { display:inline-block;width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 10px rgba(52,211,153,.8); }
+        .login-shake { animation:loginShake .35s ease; }
+        @keyframes loginShake { 0%,100%{transform:translateX(0)} 20%,60%{transform:translateX(-7px)} 40%,80%{transform:translateX(7px)} }
+        @media(prefers-reduced-motion:reduce){#login-screen::before,.login-hd-card,.login-crown,.login-field.has-value,.login-submit::after{animation:none!important;transition:none!important}}
+
+
+        /* TỐI ƯU HIỆU NĂNG: giảm tải GPU trên điện thoại/máy cấu hình thấp */
+        body { background-attachment: scroll !important; }
+        .ultra-glow { box-shadow: 0 8px 28px rgba(0,0,0,.24), 0 0 0 1px rgba(245,190,70,.10) !important; }
+        .ultra-card { box-shadow: 0 7px 22px rgba(0,0,0,.22) !important; }
+        .feature-tile:hover { transform:none; box-shadow:none; }
+        #login-screen::before { display:none !important; }
+        .login-hd-card { box-shadow:0 14px 38px rgba(0,0,0,.48),0 0 22px rgba(234,179,8,.07) !important; animation:panelRise .35s ease-out both; }
+        .login-hd-card::before { animation:none !important; }
+        .login-crown { animation:none !important; }
+        .login-field.has-value { animation:none !important; }
+        .login-field:focus { transform:none !important; }
+        .shooting-star { filter:none !important; }
+        @media (max-width: 640px) {
+            .ultra-card { border-radius:15px; }
+            .login-hd-card { border-radius:20px; }
+            .backdrop-blur-xl, .backdrop-blur-2xl { backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *,*::before,*::after { animation:none !important; transition:none !important; scroll-behavior:auto !important; }
+        }
+
+    
+        /* ===== ULTRA 10.0 — ASCENSION DESIGN SYSTEM ===== */
+        :root {
+            --u10-bg:#070b16;
+            --u10-panel:rgba(13,20,38,.94);
+            --u10-line:rgba(117,166,255,.22);
+            --u10-gold:#f4ce78;
+            --u10-cyan:#80e6ff;
+            --u10-text:#e8eefc;
+        }
+        html { background:var(--u10-bg); }
+        body {
+            color:var(--u10-text);
+            background:
+              radial-gradient(ellipse at 50% -12%,rgba(47,91,173,.28),transparent 42%),
+              radial-gradient(ellipse at 100% 45%,rgba(13,119,150,.10),transparent 35%),
+              linear-gradient(145deg,#070b16 0%,#0b1222 52%,#080d19 100%) !important;
+            background-attachment:scroll !important;
+        }
+        body::selection { background:rgba(128,230,255,.28); color:#fff; }
+        .celestial-font { letter-spacing:.025em; }
+        .gold-title,.login-title {
+            background:linear-gradient(100deg,#fff5d8 0%,#f4ce78 34%,#9deaff 68%,#fff0c0 100%);
+            -webkit-background-clip:text;background-clip:text;color:transparent;
+            text-shadow:none;
+        }
+        #login-screen {
+            min-height:100svh;
+            background:
+              radial-gradient(ellipse at 50% 38%,rgba(57,113,197,.22),transparent 34%),
+              radial-gradient(ellipse at 12% 88%,rgba(19,145,165,.12),transparent 38%),
+              linear-gradient(145deg,#050914,#0d1830 55%,#060a14) !important;
+        }
+        #login-screen::after {
+            opacity:.72;
+            background:radial-gradient(ellipse at center,transparent 30%,rgba(0,0,0,.5) 100%);
+        }
+        .login-hd-card {
+            max-width:460px !important;
+            padding:clamp(25px,5vw,42px) !important;
+            border:1px solid rgba(128,230,255,.30) !important;
+            border-radius:30px !important;
+            background:linear-gradient(150deg,rgba(16,29,53,.97),rgba(6,12,25,.98) 72%) !important;
+            box-shadow:0 28px 80px rgba(0,0,0,.56),0 0 0 1px rgba(244,206,120,.08),inset 0 1px rgba(255,255,255,.08) !important;
+        }
+        .login-hd-card::before {
+            height:2px;
+            background:linear-gradient(90deg,transparent,#8deaff,#f4ce78,#8deaff,transparent) !important;
+            opacity:.9;
+        }
+        .login-hd-card::after { border-color:rgba(128,230,255,.16) !important; }
+        .login-crown {
+            width:82px;height:82px;border-radius:27px;
+            border:1px solid rgba(244,206,120,.42);
+            background:linear-gradient(145deg,rgba(244,206,120,.19),rgba(39,79,126,.25));
+            box-shadow:inset 0 1px rgba(255,255,255,.12),0 12px 30px rgba(0,0,0,.22);
+        }
+        .login-subtitle { color:#9edcf0; letter-spacing:.22em; }
+        .login-field {
+            min-height:58px !important;
+            border-color:rgba(129,166,218,.30) !important;
+            background:linear-gradient(110deg,rgba(3,9,21,.98),rgba(12,25,45,.96)) !important;
+            color:#f3f7ff !important;
+        }
+        .login-field:focus {
+            border-color:#8deaff !important;
+            box-shadow:0 0 0 3px rgba(91,202,238,.12),0 0 22px rgba(91,202,238,.10),inset 0 1px 5px rgba(0,0,0,.35) !important;
+        }
+        .login-field.has-value { border-color:rgba(244,206,120,.56) !important; }
+        .login-field-wrap .login-symbol { color:#9edcf0; }
+        .login-submit {
+            min-height:56px;
+            color:#111827 !important;
+            border-color:rgba(255,255,255,.34) !important;
+            background:linear-gradient(105deg,#c38b32,#f5d98f 35%,#b9f0ff 62%,#d6a64b) !important;
+            background-size:180% 100%;
+            box-shadow:0 12px 30px rgba(83,139,181,.18),inset 0 1px rgba(255,255,255,.5) !important;
+        }
+        .login-divider { background:linear-gradient(90deg,transparent,rgba(128,230,255,.38),rgba(244,206,120,.28),transparent); }
+        #dashboard-screen > header {
+            background:rgba(5,11,23,.94) !important;
+            border-color:rgba(128,230,255,.22) !important;
+            backdrop-filter:blur(12px);
+        }
+        #dashboard-screen main { width:min(100% - 28px,1440px); margin-inline:auto; padding-block:26px; }
+        .ultra-card,.login-hd-card {
+            border-color:rgba(128,176,235,.22) !important;
+            background:linear-gradient(145deg,rgba(17,28,49,.96),rgba(8,15,29,.96)) !important;
+        }
+        .ultra-card {
+            border-radius:22px !important;
+            box-shadow:0 12px 32px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.035) !important;
+        }
+        .feature-tile {
+            min-height:150px;
+            padding:19px;
+            border-radius:18px;
+            border-color:rgba(128,176,235,.20);
+            background:linear-gradient(145deg,rgba(21,39,66,.86),rgba(7,15,29,.96));
+        }
+        .feature-tile span { font-size:29px; filter:drop-shadow(0 4px 10px rgba(128,230,255,.12)); }
+        .feature-tile b { color:#f3d99c; font-size:14px; }
+        .feature-tile small { color:#a8b8d0; }
+        .feature-tile:hover {
+            border-color:rgba(128,230,255,.52);
+            background:linear-gradient(145deg,rgba(27,55,85,.92),rgba(8,18,34,.98));
+        }
+        button, input, select, textarea { font-family:inherit; }
+        input:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible {
+            outline:2px solid rgba(128,230,255,.8);
+            outline-offset:2px;
+        }
+        #country-grid {
+            border-color:rgba(128,176,235,.16) !important;
+            background:rgba(3,9,20,.48) !important;
+        }
+        #feature-panel {
+            border-color:rgba(128,230,255,.24) !important;
+            background:linear-gradient(145deg,rgba(7,16,31,.98),rgba(12,23,42,.96)) !important;
+        }
+        .feature-action { border-color:rgba(128,230,255,.28); color:#a8edff; background:rgba(38,128,164,.12); }
+        .feature-field { border-color:rgba(128,176,235,.28); }
+        @media(max-width:640px) {
+            #dashboard-screen main { width:min(100% - 20px,1440px); padding-block:16px; }
+            .ultra-card { border-radius:17px !important; }
+            .feature-tile { min-height:126px; padding:14px; }
+            .login-hd-card { border-radius:24px !important; }
+        }
+        @media(prefers-reduced-motion:reduce) {
+            .feature-tile:hover { transform:none; }
+        }
+        /* ===== END ULTRA 10.0 ===== */
+
+    
+        /* =========================================================
+           ULTRA 10.0 — CELESTIAL SOVEREIGN / COMPLETE VISUAL REFRESH
+           Giữ nguyên cấu trúc HTML và toàn bộ logic JavaScript hiện có.
+           ========================================================= */
+        :root {
+            --u10-bg:#07111f;
+            --u10-panel:#0d1b2d;
+            --u10-panel-2:#10243a;
+            --u10-line:rgba(132,190,224,.22);
+            --u10-gold:#f2d18b;
+            --u10-cyan:#8de5f5;
+            --u10-muted:#9aacc2;
+            --u10-white:#edf5ff;
+        }
+        html { min-height:100%; background:var(--u10-bg); }
+        body {
+            min-height:100vh;
+            color:var(--u10-white) !important;
+            background:
+                radial-gradient(ellipse at 50% -18%,rgba(66,124,173,.24),transparent 46%),
+                radial-gradient(ellipse at 100% 62%,rgba(19,111,137,.11),transparent 34%),
+                linear-gradient(145deg,#050c17 0%,#0a1728 52%,#07111f 100%) !important;
+            background-attachment:scroll !important;
+        }
+        body::selection { color:#fff; background:rgba(112,215,235,.3); }
+        .celestial-font { letter-spacing:.035em; }
+        .gold-title,.login-title {
+            color:transparent !important;
+            background:linear-gradient(100deg,#fff3d2 0%,#eac47b 32%,#9de9f4 67%,#fff0c9 100%);
+            -webkit-background-clip:text;
+            background-clip:text;
+            text-shadow:none !important;
+        }
+
+        /* Login: cổng đăng nhập mới, tương phản cao và ít hiệu ứng nặng */
+        #login-screen {
+            min-height:100svh;
+            padding:clamp(16px,4vw,42px);
+            background:
+                radial-gradient(ellipse at 50% 35%,rgba(56,118,166,.22),transparent 35%),
+                radial-gradient(ellipse at 12% 90%,rgba(30,145,158,.12),transparent 38%),
+                linear-gradient(150deg,#050b15 0%,#10233a 52%,#060d18 100%) !important;
+        }
+        #login-screen::before { display:none !important; }
+        #login-screen::after {
+            inset:0 !important;
+            background:linear-gradient(120deg,rgba(5,12,24,.08),transparent 45%,rgba(2,8,16,.24)) !important;
+            opacity:1 !important;
+        }
+        #stars-container { opacity:.36; }
+        .login-hd-card {
+            width:min(100%,470px) !important;
+            padding:clamp(25px,5vw,44px) !important;
+            border:1px solid rgba(141,229,245,.34) !important;
+            border-radius:28px !important;
+            background:linear-gradient(155deg,rgba(17,37,59,.98),rgba(7,17,31,.99) 72%) !important;
+            box-shadow:0 26px 70px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.09) !important;
+            animation:panelRise .38s ease-out both !important;
+            backdrop-filter:none !important;
+            -webkit-backdrop-filter:none !important;
+        }
+        .login-hd-card::before {
+            height:2px !important;
+            background:linear-gradient(90deg,transparent,#8de5f5,#f2d18b,#8de5f5,transparent) !important;
+            animation:none !important;
+        }
+        .login-hd-card::after {
+            width:210px;height:210px;right:-130px;top:-135px;
+            border-color:rgba(141,229,245,.15) !important;
+            box-shadow:0 0 0 18px rgba(141,229,245,.025),0 0 0 36px rgba(242,209,139,.018) !important;
+        }
+        .login-crown {
+            width:82px !important;height:82px !important;
+            border-radius:25px !important;
+            color:#ffe8ac;
+            border:1px solid rgba(242,209,139,.48) !important;
+            background:linear-gradient(145deg,rgba(242,209,139,.18),rgba(38,103,135,.22)) !important;
+            box-shadow:inset 0 1px rgba(255,255,255,.13),0 12px 26px rgba(0,0,0,.2) !important;
+            animation:none !important;
+        }
+        .login-subtitle { color:#9de5f1 !important; letter-spacing:.2em !important; }
+        .login-field {
+            min-height:57px !important;
+            border:1px solid rgba(143,183,213,.3) !important;
+            border-radius:13px !important;
+            color:#f1f7ff !important;
+            background:#081626 !important;
+            box-shadow:inset 0 1px 4px rgba(0,0,0,.25) !important;
+            transition:border-color .16s,box-shadow .16s !important;
+        }
+        .login-field:focus {
+            border-color:#8de5f5 !important;
+            box-shadow:0 0 0 3px rgba(141,229,245,.12),0 0 18px rgba(141,229,245,.08) !important;
+            transform:none !important;
+        }
+        .login-field.has-value { border-color:rgba(242,209,139,.56) !important; animation:none !important; }
+        .login-field-wrap .login-symbol { color:#9de5f1 !important; }
+        .login-submit {
+            min-height:56px;
+            color:#142337 !important;
+            border:1px solid rgba(255,255,255,.3) !important;
+            border-radius:13px !important;
+            background:linear-gradient(105deg,#c99a4e,#f5dfa8 45%,#a9e7ee 78%,#d6ad65) !important;
+            background-size:100% 100% !important;
+            box-shadow:0 10px 25px rgba(70,143,167,.16),inset 0 1px rgba(255,255,255,.48) !important;
+            transition:filter .16s,transform .16s !important;
+        }
+        .login-submit:hover { filter:brightness(1.06); transform:translateY(-1px); }
+        .login-submit::after { display:none !important; }
+        .login-divider { background:linear-gradient(90deg,transparent,rgba(141,229,245,.35),rgba(242,209,139,.3),transparent) !important; }
+
+        /* Header và bố cục quản trị */
+        #dashboard-screen > header {
+            position:sticky;
+            top:0;
+            background:rgba(6,16,29,.97) !important;
+            border-bottom:1px solid rgba(141,229,245,.2) !important;
+            box-shadow:0 8px 26px rgba(0,0,0,.22);
+            backdrop-filter:none !important;
+            -webkit-backdrop-filter:none !important;
+        }
+        #dashboard-screen > header .max-w-7xl { min-height:54px; }
+        #dashboard-screen > header h2 {
+            color:#f2d18b !important;
+            letter-spacing:.025em;
+        }
+        #dashboard-screen > header .rounded-full {
+            border-color:rgba(242,209,139,.45) !important;
+            background:linear-gradient(145deg,rgba(242,209,139,.18),rgba(58,122,151,.16)) !important;
+        }
+        #dashboard-screen > header button {
+            border-radius:11px !important;
+            transition:filter .15s,background .15s;
+        }
+        #dashboard-screen main {
+            width:min(100% - 32px,1440px) !important;
+            max-width:1440px !important;
+            padding:clamp(16px,2.4vw,34px) 0 !important;
+            gap:20px !important;
+        }
+        #dashboard-screen main > section {
+            border:1px solid var(--u10-line) !important;
+            border-radius:20px !important;
+            background:linear-gradient(145deg,rgba(16,35,56,.96),rgba(8,20,35,.98)) !important;
+            box-shadow:0 12px 30px rgba(0,0,0,.2),inset 0 1px rgba(255,255,255,.035) !important;
+        }
+        #dashboard-screen main > section:first-child {
+            border-color:rgba(141,229,245,.3) !important;
+            background:
+                radial-gradient(ellipse at 90% 0%,rgba(141,229,245,.10),transparent 40%),
+                linear-gradient(120deg,rgba(17,43,67,.98),rgba(8,21,37,.98)) !important;
+        }
+        #dashboard-screen main > section:first-child h1 {
+            font-size:clamp(1.8rem,4vw,2.7rem);
+            letter-spacing:.04em;
+        }
+        #dashboard-screen .stat-number { text-shadow:none !important; }
+        #dashboard-screen .stat-number#human-clock { color:#c4f4ff !important; }
+        #dashboard-screen .stat-number#heaven-clock { color:#ffe5a6 !important; }
+        #dashboard-screen main > section:nth-child(2) > div {
+            border-radius:16px !important;
+            background:linear-gradient(145deg,rgba(18,39,61,.96),rgba(9,22,38,.98)) !important;
+            border-color:rgba(141,183,213,.2) !important;
+        }
+        #dashboard-screen main > section:nth-child(2) > div p:nth-child(2) { letter-spacing:.01em; }
+        #dashboard-screen main > section h3 {
+            color:#f2d18b !important;
+            letter-spacing:.025em;
+        }
+
+        /* Khu điều khiển thời tiết, quốc gia và chức năng */
+        #dashboard-screen button:not(.login-submit) {
+            transition:background-color .14s,border-color .14s,color .14s !important;
+        }
+        #dashboard-screen button:not(.login-submit):hover { filter:brightness(1.08); }
+        #country-grid {
+            background:rgba(4,13,24,.72) !important;
+            border-color:rgba(141,183,213,.2) !important;
+            scrollbar-color:#31516a #0a1726;
+            scrollbar-width:thin;
+        }
+        #country-grid label {
+            min-height:38px;
+            border:1px solid transparent;
+            border-radius:9px;
+            padding:8px 10px !important;
+        }
+        #country-grid label:hover {
+            background:rgba(141,229,245,.07) !important;
+            border-color:rgba(141,229,245,.16);
+        }
+        #search-country,.feature-field,.ultra-input {
+            color:#eff7ff !important;
+            background:#081626 !important;
+            border-color:rgba(143,183,213,.26) !important;
+        }
+        #search-country:focus,.feature-field:focus,.ultra-input:focus {
+            outline:none;
+            border-color:#8de5f5 !important;
+            box-shadow:0 0 0 3px rgba(141,229,245,.1) !important;
+        }
+        #feature-grid { gap:12px !important; }
+        .feature-tile {
+            min-height:145px !important;
+            padding:18px !important;
+            gap:9px !important;
+            border:1px solid rgba(141,183,213,.22) !important;
+            border-radius:16px !important;
+            background:linear-gradient(145deg,rgba(19,43,66,.96),rgba(8,20,35,.98)) !important;
+            box-shadow:inset 0 1px rgba(255,255,255,.04) !important;
+            transition:border-color .16s,background .16s !important;
+        }
+        .feature-tile:hover {
+            transform:none !important;
+            border-color:rgba(141,229,245,.58) !important;
+            background:linear-gradient(145deg,rgba(24,57,82,.98),rgba(9,25,42,.99)) !important;
+            box-shadow:0 8px 20px rgba(0,0,0,.18) !important;
+        }
+        .feature-tile span {
+            display:inline-flex;
+            align-items:center;
+            justify-content:center;
+            width:42px;height:42px;
+            border:1px solid rgba(242,209,139,.22);
+            border-radius:12px;
+            background:rgba(242,209,139,.08);
+            font-size:23px !important;
+        }
+        .feature-tile b { color:#f2dba9 !important; font-size:14px !important; }
+        .feature-tile small { color:#a9bbcf !important; font-size:11px !important; }
+        #feature-panel {
+            border:1px solid rgba(141,229,245,.28) !important;
+            border-radius:16px !important;
+            background:linear-gradient(145deg,rgba(5,17,30,.98),rgba(13,31,49,.98)) !important;
+        }
+        #feature-title { color:#f2d18b !important; }
+        .feature-action {
+            color:#b5f1fa !important;
+            border-color:rgba(141,229,245,.28) !important;
+            background:rgba(48,139,158,.13) !important;
+        }
+
+        /* Nút, focus và cuộn trang */
+        button,input,select,textarea { font-family:'Inter',sans-serif; }
+        button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible {
+            outline:2px solid rgba(141,229,245,.82) !important;
+            outline-offset:2px;
+        }
+        ::-webkit-scrollbar { width:9px;height:9px; }
+        ::-webkit-scrollbar-track { background:#081321; }
+        ::-webkit-scrollbar-thumb { background:#29465e;border:2px solid #081321;border-radius:20px; }
+        ::-webkit-scrollbar-thumb:hover { background:#3c6b83; }
+
+        /* Responsive + giảm tải hiệu ứng để tránh lag */
+        @media(max-width:700px) {
+            #dashboard-screen > header { position:relative; }
+            #dashboard-screen > header .max-w-7xl { align-items:stretch; }
+            #dashboard-screen > header .max-w-7xl > div { min-width:0; }
+            #dashboard-screen > header h2 { font-size:14px !important; }
+            #dashboard-screen main { width:calc(100% - 20px) !important; padding:14px 0 !important; gap:14px !important; }
+            #dashboard-screen main > section { border-radius:16px !important; padding:16px !important; }
+            #dashboard-screen main > section:first-child { padding:18px !important; }
+            #dashboard-screen .stat-number { font-size:1.45rem !important; }
+            .feature-tile { min-height:128px !important; padding:14px !important; }
+            .login-hd-card { border-radius:22px !important; }
+        }
+        @media(max-width:390px) {
+            #dashboard-screen main > section:nth-child(2) { grid-template-columns:1fr !important; }
+            #dashboard-screen main > section:nth-child(3) .grid { grid-template-columns:1fr 1fr !important; }
+            .login-hd-card { padding:22px 18px !important; }
+            .login-title { font-size:1.35rem !important; }
+        }
+        @media(prefers-reduced-motion:reduce) {
+            *,*::before,*::after { animation:none !important;transition:none !important;scroll-behavior:auto !important; }
+        }
+        /* ===== END ULTRA 10.0 CELESTIAL SOVEREIGN ===== */
+
     </style>
 </head>
 <body class="bg-celestial text-slate-100 min-h-screen flex flex-col">
 
-    <!-- MÀN HÌNH ĐĂNG NHẬP (CÓ HIỆU ỨNG SAO BĂNG) -->
-    <div id="login-screen" class="flex-1 flex items-center justify-center p-4 relative overflow-hidden">
-        
-        <!-- Vùng chứa sao băng bay -->
+    <!-- MÀN HÌNH ĐĂNG NHẬP THIÊN ĐÌNH HD -->
+    <div id="login-screen" class="flex-1 flex items-center justify-center p-4 sm:p-6 relative overflow-hidden">
         <div id="stars-container" class="absolute inset-0 pointer-events-none z-0"></div>
-
-        <!-- Khung Form Đăng Nhập -->
-        <div class="w-full max-w-md ultra-card ultra-glow backdrop-blur-xl p-7 sm:p-9 z-10 relative">
-            <div class="text-center mb-8">
-                <span class="text-4xl">👑</span>
-                <h1 class="celestial-font text-2xl sm:text-3xl font-bold gold-title mt-3 tracking-wider">CUNG TRỜI HÓA LẠC</h1>
-                <p class="text-slate-400 text-sm mt-2">CỔNG QUẢN TRỊ THIÊN ĐÌNH · ULTRA EDITION</p>
-                <div class="mt-4 inline-flex items-center gap-2 rounded-full border border-amber-400/20 bg-amber-400/5 px-3 py-1.5 text-[11px] text-amber-200"><span class="h-2 w-2 rounded-full bg-emerald-400"></span> Hệ thống giới hạn một tài khoản quản lý</div>
+        <div class="absolute inset-0 pointer-events-none z-0 opacity-40" style="background-image:radial-gradient(2px 2px at 20% 25%,#fff 45%,transparent 60%),radial-gradient(1px 1px at 78% 18%,#f6d98b 45%,transparent 60%),radial-gradient(1px 1px at 65% 78%,#fff 45%,transparent 60%),radial-gradient(2px 2px at 35% 85%,#d8b45b 45%,transparent 60%);background-size:240px 210px"></div>
+        <div class="login-hd-card w-full max-w-md p-7 sm:p-9 z-10 relative backdrop-blur-2xl">
+            <div class="text-center mb-8 relative z-10">
+                <div class="login-crown mx-auto">👑</div>
+                <p class="text-[10px] text-amber-300/75 tracking-[.35em] uppercase mt-5">Thiên Đình · Cổng tối cao</p>
+                <h1 class="celestial-font text-2xl sm:text-3xl font-bold login-title mt-2">CUNG TRỜI HÓA LẠC</h1>
+                <p class="login-subtitle text-[10px] sm:text-xs mt-3">ULTRA 10.0 · CELESTIAL SOVEREIGN</p>
+                <div class="mt-5 inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/5 px-4 py-2 text-[10px] text-emerald-200"><span class="login-status-dot"></span> HỆ THỐNG QUẢN TRỊ SẴN SÀNG</div>
             </div>
-            
-            <form id="login-form" onsubmit="handleLogin(event)" class="space-y-5">
+            <div class="login-divider mb-6"></div>
+            <form id="login-form" onsubmit="handleLogin(event)" class="space-y-5 relative z-10">
                 <div>
-                    <label class="block text-xs font-semibold text-amber-300 uppercase tracking-wider mb-2">Tài khoản</label>
-                    <input type="text" id="username" required autocomplete="username" placeholder="Nhập tài khoản quản lý..." 
-                        class="ultra-input">
+                    <label for="username" class="block text-[11px] font-bold text-amber-200 uppercase tracking-[.18em] mb-2">Tài khoản quản lý</label>
+                    <div class="login-field-wrap"><span class="login-symbol">♙</span><input type="text" id="username" required autocomplete="username" placeholder="Nhập tài khoản quản lý..." class="ultra-input login-field"></div>
+                    <p class="text-[10px] text-slate-500 mt-2 ml-1">✦ Nhập thông tin để mở cổng Thiên Đình</p>
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-amber-300 uppercase tracking-wider mb-2">Mật khẩu</label>
-                    <div class="relative"><input type="password" id="password" required autocomplete="current-password" placeholder="Nhập mật khẩu..." class="ultra-input pr-20"><button type="button" onclick="togglePassword()" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-amber-300 hover:text-amber-100">Hiện</button></div>
+                    <label for="password" class="block text-[11px] font-bold text-amber-200 uppercase tracking-[.18em] mb-2">Mật khẩu bí truyền</label>
+                    <div class="login-field-wrap"><span class="login-symbol">♜</span><input type="password" id="password" required autocomplete="current-password" placeholder="Nhập mật khẩu..." class="ultra-input login-field pr-20"><button type="button" onclick="togglePassword()" class="absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-bold tracking-wider text-amber-300 hover:text-amber-100 px-2 py-2">HIỆN</button></div>
                 </div>
-                <div id="login-error" class="text-red-400 text-xs hidden text-center font-medium"></div>
-                <button type="submit" 
-                    class="ultra-btn w-full bg-gradient-to-r from-amber-400 via-yellow-500 to-amber-600 hover:from-amber-300 hover:to-amber-500 text-slate-950 py-3.5 px-4 shadow-[0_8px_30px_rgba(234,179,8,.18)] active:scale-95">
-                    ĐĂNG NHẬP THIÊN ĐÌNH
-                </button>
+                <div id="login-error" class="text-red-300 text-xs hidden text-center font-semibold rounded-xl border border-red-400/20 bg-red-950/30 px-3 py-3" role="alert"></div>
+                <button type="submit" class="login-submit w-full text-slate-950 py-4 px-4 active:scale-95"><span class="relative z-10">✧ &nbsp; ĐĂNG NHẬP THIÊN ĐÌNH &nbsp; ✧</span></button>
             </form>
+            <div class="login-divider mt-7 mb-4"></div>
+            <p class="text-center text-[9px] tracking-[.18em] text-slate-500">✦ QUYỀN TRUY CẬP DÀNH RIÊNG CHO CHỦ QUẢN ✦</p>
         </div>
     </div>
 
@@ -125,7 +607,7 @@
                     <div class="w-10 h-10 rounded-full bg-amber-500/20 border border-amber-400 flex items-center justify-center text-amber-400 font-bold text-lg">👑</div>
                     <div>
                         <h2 class="celestial-font text-amber-400 font-bold text-lg">Ngọc Đế Cung Trời Hóa Lạc</h2>
-                        <p class="text-xs text-slate-400">Quyền hạn: Thống trị thời tiết thế gian</p>
+                        <p class="text-xs text-slate-400">ULTRA 10.0 · Celestial Sovereign Edition</p>
                     </div>
                 </div>
                 <button onclick="handleLogout()" class="bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/30 text-xs font-semibold py-2 px-4 rounded-lg transition-colors">
@@ -143,7 +625,7 @@
                 <div class="relative flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
                     <div>
                         <p class="text-[10px] sm:text-xs tracking-[.28em] text-amber-300/70 uppercase">Bảng điều khiển tối cao</p>
-                        <h1 class="celestial-font text-2xl sm:text-3xl lg:text-4xl font-bold gold-title mt-2">Thiên Đình Ultra</h1>
+                        <h1 class="celestial-font text-2xl sm:text-3xl lg:text-4xl font-bold gold-title mt-2">Thiên Đình ULTRA 10.0</h1>
                         <p class="text-slate-400 text-sm mt-2">Trung tâm điều hành Cung Trời Hóa Lạc</p>
                     </div>
                     <div class="grid grid-cols-2 gap-3 w-full lg:w-auto lg:min-w-[420px]">
@@ -164,7 +646,7 @@
             <section class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div class="ultra-card p-4"><p class="text-xs text-slate-400">Trạng thái hệ thống</p><p class="text-lg font-bold text-emerald-300 mt-1">● Đang hoạt động</p><p class="text-[11px] text-slate-500 mt-1">Bảng điều khiển cục bộ</p></div>
                 <div class="ultra-card p-4"><p class="text-xs text-slate-400">Phạm vi quản lý</p><p class="text-lg font-bold text-amber-300 mt-1">195 quốc gia</p><p class="text-[11px] text-slate-500 mt-1">Danh sách lựa chọn trong ứng dụng</p></div>
-                <div class="ultra-card p-4"><p class="text-xs text-slate-400">Phiên bản</p><p class="text-lg font-bold text-violet-300 mt-1">ULTRA 2.0</p><p class="text-[11px] text-slate-500 mt-1">Giao diện nâng cấp</p></div>
+                <div class="ultra-card p-4"><p class="text-xs text-slate-400">Phiên bản</p><p class="text-lg font-bold text-violet-300 mt-1">ULTRA 10.0</p><p class="text-[11px] text-slate-500 mt-1">Giao diện nâng cấp</p></div>
             </section>
 
             <!-- Khu Vực Thần Phép Thời Tiết -->
@@ -172,19 +654,133 @@
                 <h3 class="celestial-font text-amber-300 font-bold text-md mb-4 flex items-center gap-2">
                     ⚡ Phép Tùy Chỉnh & Kêu Gọi Thần Mưa Gió Bão Sấm Sét
                 </h3>
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                    <button onclick="triggerWeather('Mưa')" class="p-3 bg-blue-950/50 hover:bg-blue-900/50 border border-blue-500/30 rounded-xl text-blue-200 font-medium text-sm flex flex-col items-center gap-1 transition-all">
-                        <span class="text-xl">🌧️</span> Triệu Hồi Mưa
-                    </button>
-                    <button onclick="triggerWeather('Gió')" class="p-3 bg-teal-950/50 hover:bg-teal-900/50 border border-teal-500/30 rounded-xl text-teal-200 font-medium text-sm flex flex-col items-center gap-1 transition-all">
-                        <span class="text-xl">💨</span> Thổi Gió Lốc
-                    </button>
-                    <button onclick="triggerWeather('Bão')" class="p-3 bg-purple-950/50 hover:bg-purple-900/50 border border-purple-500/30 rounded-xl text-purple-200 font-medium text-sm flex flex-col items-center gap-1 transition-all">
-                        <span class="text-xl">🌪️</span> Tạo Bão Lớn
-                    </button>
-                    <button onclick="triggerWeather('Sấm Sét')" class="p-3 bg-amber-950/50 hover:bg-amber-900/50 border border-amber-500/30 rounded-xl text-amber-200 font-medium text-sm flex flex-col items-center gap-1 transition-all">
-                        <span class="text-xl">⚡</span> Sấm Sét Kinh Thiên
-                    </button>
+                <div class="rounded-xl border border-amber-400/20 bg-slate-900/70 p-3 mb-4">
+                    <div class="text-sm font-bold text-amber-200 mb-2">👑 Chọn Thần Tướng, phạm vi và cường độ</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <label class="text-xs text-slate-300">Thần được triệu thỉnh<select id="landing-weather-deity" class="feature-field mt-1"><option>Thần Vũ Sư – Thần Mưa</option><option>Phong Bá – Thần Gió</option><option>Vân Sư – Thần Mây</option><option>Lôi Công – Thần Sấm</option><option>Điện Mẫu – Thần Sét</option><option>Long Vương – Thần Thủy</option><option>Ứng Long – Thần Bão</option></select></label>
+                        <label class="text-xs text-slate-300">Phạm vi<select id="landing-weather-scope" class="feature-field mt-1"><option>Toàn Thiên Đình</option><option>Thiên Giới</option><option>Nhân Gian</option><option>Địa Phủ</option><option>Khu vực đang chọn</option></select></label>
+                        <label class="text-xs text-slate-300">Cường độ<select id="landing-weather-power" class="feature-field mt-1"><option>Nhẹ</option><option selected>Vừa</option><option>Mạnh</option><option>Thần cấp</option></select></label>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between gap-2 mb-2"><b class="text-sm text-amber-200">📜 ĐẦY ĐỦ 110 PHÉP TÙY CHỈNH – 100 PHÉP MỚI</b><span class="text-xs text-emerald-300">10 phép gốc + 100 phép mới</span></div>
+                <p class="text-xs text-slate-400 mb-3">Cuộn xuống để xem đủ danh sách. Chọn một phép để điền vào ô tùy chỉnh.</p>
+                <div id="landing-spell-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(0)" title="Phép 1/110"><span class="text-2xl">🌧️</span><b class="text-xs">1. Mưa Linh Vũ</b><small class="text-[10px] opacity-70">Gọi mưa dịu</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(1)" title="Phép 2/110"><span class="text-2xl">💧</span><b class="text-xs">2. Mưa Cam Lộ</b><small class="text-[10px] opacity-70">Mưa ban phúc</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(2)" title="Phép 3/110"><span class="text-2xl">💨</span><b class="text-xs">3. Phong Vân</b><small class="text-[10px] opacity-70">Triệu phong</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(3)" title="Phép 4/110"><span class="text-2xl">🍃</span><b class="text-xs">4. Gió Thuận Thiên</b><small class="text-[10px] opacity-70">Gió ôn hòa</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(4)" title="Phép 5/110"><span class="text-2xl">🌪️</span><b class="text-xs">5. Bão Long Quyển</b><small class="text-[10px] opacity-70">Gọi bão mô phỏng</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(5)" title="Phép 6/110"><span class="text-2xl">⚡</span><b class="text-xs">6. Lôi Đình</b><small class="text-[10px] opacity-70">Triệu sấm</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(6)" title="Phép 7/110"><span class="text-2xl">🌩️</span><b class="text-xs">7. Thiên Lôi Chấn</b><small class="text-[10px] opacity-70">Sấm vang</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(7)" title="Phép 8/110"><span class="text-2xl">✨</span><b class="text-xs">8. Điện Quang</b><small class="text-[10px] opacity-70">Chớp sáng</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(8)" title="Phép 9/110"><span class="text-2xl">☁️</span><b class="text-xs">9. Vân Vũ Hợp Nhất</b><small class="text-[10px] opacity-70">Mây và mưa</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(9)" title="Phép 10/110"><span class="text-2xl">🌈</span><b class="text-xs">10. Tứ Tượng Điều Hòa</b><small class="text-[10px] opacity-70">Điều hòa thiên tượng</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(10)" title="Phép 11/110"><span class="text-2xl">🌧️</span><b class="text-xs">11. Mưa Ngọc Vũ</b><small class="text-[10px] opacity-70">Triệu mưa theo nhịp linh khí, tạo màn mưa dịu trong vùng được chọn.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(11)" title="Phép 12/110"><span class="text-2xl">🌧️</span><b class="text-xs">12. Mưa Thanh Vũ</b><small class="text-[10px] opacity-70">Triệu mưa theo nhịp linh khí, tạo màn mưa dịu trong vùng được chọn.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(12)" title="Phép 13/110"><span class="text-2xl">🌧️</span><b class="text-xs">13. Mưa Ngân Vũ</b><small class="text-[10px] opacity-70">Triệu mưa theo nhịp linh khí, tạo màn mưa dịu trong vùng được chọn.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(13)" title="Phép 14/110"><span class="text-2xl">🌧️</span><b class="text-xs">14. Mưa Tinh Vũ</b><small class="text-[10px] opacity-70">Triệu mưa theo nhịp linh khí, tạo màn mưa dịu trong vùng được chọn.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(14)" title="Phép 15/110"><span class="text-2xl">🌧️</span><b class="text-xs">15. Mưa Phúc Vũ</b><small class="text-[10px] opacity-70">Triệu mưa theo nhịp linh khí, tạo màn mưa dịu trong vùng được chọn.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(15)" title="Phép 16/110"><span class="text-2xl">🌧️</span><b class="text-xs">16. Mưa Tịnh Vũ</b><small class="text-[10px] opacity-70">Triệu mưa theo nhịp linh khí, tạo màn mưa dịu trong vùng được chọn.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(16)" title="Phép 17/110"><span class="text-2xl">🌧️</span><b class="text-xs">17. Mưa Hoa Vũ</b><small class="text-[10px] opacity-70">Triệu mưa theo nhịp linh khí, tạo màn mưa dịu trong vùng được chọn.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(17)" title="Phép 18/110"><span class="text-2xl">🌧️</span><b class="text-xs">18. Mưa Mộc Vũ</b><small class="text-[10px] opacity-70">Triệu mưa theo nhịp linh khí, tạo màn mưa dịu trong vùng được chọn.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(18)" title="Phép 19/110"><span class="text-2xl">🌧️</span><b class="text-xs">19. Mưa Thiên Vũ</b><small class="text-[10px] opacity-70">Triệu mưa theo nhịp linh khí, tạo màn mưa dịu trong vùng được chọn.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(19)" title="Phép 20/110"><span class="text-2xl">🌧️</span><b class="text-xs">20. Mưa Long Vũ</b><small class="text-[10px] opacity-70">Triệu mưa theo nhịp linh khí, tạo màn mưa dịu trong vùng được chọn.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(20)" title="Phép 21/110"><span class="text-2xl">💨</span><b class="text-xs">21. Gió Thanh Phong</b><small class="text-[10px] opacity-70">Điều tiết luồng khí và hướng gió, tạo hiệu ứng gió riêng biệt.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(21)" title="Phép 22/110"><span class="text-2xl">💨</span><b class="text-xs">22. Gió Ngân Phong</b><small class="text-[10px] opacity-70">Điều tiết luồng khí và hướng gió, tạo hiệu ứng gió riêng biệt.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(22)" title="Phép 23/110"><span class="text-2xl">💨</span><b class="text-xs">23. Gió Linh Phong</b><small class="text-[10px] opacity-70">Điều tiết luồng khí và hướng gió, tạo hiệu ứng gió riêng biệt.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(23)" title="Phép 24/110"><span class="text-2xl">💨</span><b class="text-xs">24. Gió Hộ Phong</b><small class="text-[10px] opacity-70">Điều tiết luồng khí và hướng gió, tạo hiệu ứng gió riêng biệt.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(24)" title="Phép 25/110"><span class="text-2xl">💨</span><b class="text-xs">25. Gió Xuân Phong</b><small class="text-[10px] opacity-70">Điều tiết luồng khí và hướng gió, tạo hiệu ứng gió riêng biệt.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(25)" title="Phép 26/110"><span class="text-2xl">💨</span><b class="text-xs">26. Gió Tĩnh Phong</b><small class="text-[10px] opacity-70">Điều tiết luồng khí và hướng gió, tạo hiệu ứng gió riêng biệt.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(26)" title="Phép 27/110"><span class="text-2xl">💨</span><b class="text-xs">27. Gió Phiêu Phong</b><small class="text-[10px] opacity-70">Điều tiết luồng khí và hướng gió, tạo hiệu ứng gió riêng biệt.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(27)" title="Phép 28/110"><span class="text-2xl">💨</span><b class="text-xs">28. Gió Thiên Phong</b><small class="text-[10px] opacity-70">Điều tiết luồng khí và hướng gió, tạo hiệu ứng gió riêng biệt.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(28)" title="Phép 29/110"><span class="text-2xl">💨</span><b class="text-xs">29. Gió Long Phong</b><small class="text-[10px] opacity-70">Điều tiết luồng khí và hướng gió, tạo hiệu ứng gió riêng biệt.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(29)" title="Phép 30/110"><span class="text-2xl">💨</span><b class="text-xs">30. Gió Bát Diện Phong</b><small class="text-[10px] opacity-70">Điều tiết luồng khí và hướng gió, tạo hiệu ứng gió riêng biệt.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(30)" title="Phép 31/110"><span class="text-2xl">☁️</span><b class="text-xs">31. Mây Tử Vân</b><small class="text-[10px] opacity-70">Ngưng tụ tầng mây, thay đổi sắc thái và độ dày của mây.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(31)" title="Phép 32/110"><span class="text-2xl">☁️</span><b class="text-xs">32. Mây Bạch Vân</b><small class="text-[10px] opacity-70">Ngưng tụ tầng mây, thay đổi sắc thái và độ dày của mây.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(32)" title="Phép 33/110"><span class="text-2xl">☁️</span><b class="text-xs">33. Mây Thanh Vân</b><small class="text-[10px] opacity-70">Ngưng tụ tầng mây, thay đổi sắc thái và độ dày của mây.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(33)" title="Phép 34/110"><span class="text-2xl">☁️</span><b class="text-xs">34. Mây Huyền Vân</b><small class="text-[10px] opacity-70">Ngưng tụ tầng mây, thay đổi sắc thái và độ dày của mây.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(34)" title="Phép 35/110"><span class="text-2xl">☁️</span><b class="text-xs">35. Mây Kim Vân</b><small class="text-[10px] opacity-70">Ngưng tụ tầng mây, thay đổi sắc thái và độ dày của mây.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(35)" title="Phép 36/110"><span class="text-2xl">☁️</span><b class="text-xs">36. Mây Tường Vân</b><small class="text-[10px] opacity-70">Ngưng tụ tầng mây, thay đổi sắc thái và độ dày của mây.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(36)" title="Phép 37/110"><span class="text-2xl">☁️</span><b class="text-xs">37. Mây Ngũ Sắc Vân</b><small class="text-[10px] opacity-70">Ngưng tụ tầng mây, thay đổi sắc thái và độ dày của mây.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(37)" title="Phép 38/110"><span class="text-2xl">☁️</span><b class="text-xs">38. Mây Lưu Vân</b><small class="text-[10px] opacity-70">Ngưng tụ tầng mây, thay đổi sắc thái và độ dày của mây.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(38)" title="Phép 39/110"><span class="text-2xl">☁️</span><b class="text-xs">39. Mây Ẩn Vân</b><small class="text-[10px] opacity-70">Ngưng tụ tầng mây, thay đổi sắc thái và độ dày của mây.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(39)" title="Phép 40/110"><span class="text-2xl">☁️</span><b class="text-xs">40. Mây Thiên La Vân</b><small class="text-[10px] opacity-70">Ngưng tụ tầng mây, thay đổi sắc thái và độ dày của mây.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(40)" title="Phép 41/110"><span class="text-2xl">🌪️</span><b class="text-xs">41. Bão Hải Bão</b><small class="text-[10px] opacity-70">Tạo cảnh tượng bão xoáy giả lập, có thể chọn phạm vi và cường độ.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(41)" title="Phép 42/110"><span class="text-2xl">🌪️</span><b class="text-xs">42. Bão Vân Bão</b><small class="text-[10px] opacity-70">Tạo cảnh tượng bão xoáy giả lập, có thể chọn phạm vi và cường độ.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(42)" title="Phép 43/110"><span class="text-2xl">🌪️</span><b class="text-xs">43. Bão Phong Bạo</b><small class="text-[10px] opacity-70">Tạo cảnh tượng bão xoáy giả lập, có thể chọn phạm vi và cường độ.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(43)" title="Phép 44/110"><span class="text-2xl">🌪️</span><b class="text-xs">44. Bão Lôi Bão</b><small class="text-[10px] opacity-70">Tạo cảnh tượng bão xoáy giả lập, có thể chọn phạm vi và cường độ.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(44)" title="Phép 45/110"><span class="text-2xl">🌪️</span><b class="text-xs">45. Bão Thủy Bão</b><small class="text-[10px] opacity-70">Tạo cảnh tượng bão xoáy giả lập, có thể chọn phạm vi và cường độ.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(45)" title="Phép 46/110"><span class="text-2xl">🌪️</span><b class="text-xs">46. Bão Tinh Bão</b><small class="text-[10px] opacity-70">Tạo cảnh tượng bão xoáy giả lập, có thể chọn phạm vi và cường độ.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(46)" title="Phép 47/110"><span class="text-2xl">🌪️</span><b class="text-xs">47. Bão Hộ Bão</b><small class="text-[10px] opacity-70">Tạo cảnh tượng bão xoáy giả lập, có thể chọn phạm vi và cường độ.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(47)" title="Phép 48/110"><span class="text-2xl">🌪️</span><b class="text-xs">48. Bão Tĩnh Bão</b><small class="text-[10px] opacity-70">Tạo cảnh tượng bão xoáy giả lập, có thể chọn phạm vi và cường độ.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(48)" title="Phép 49/110"><span class="text-2xl">🌪️</span><b class="text-xs">49. Bão Long Bão</b><small class="text-[10px] opacity-70">Tạo cảnh tượng bão xoáy giả lập, có thể chọn phạm vi và cường độ.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(49)" title="Phép 50/110"><span class="text-2xl">🌪️</span><b class="text-xs">50. Bão Cửu Thiên Bão</b><small class="text-[10px] opacity-70">Tạo cảnh tượng bão xoáy giả lập, có thể chọn phạm vi và cường độ.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(50)" title="Phép 51/110"><span class="text-2xl">🌩️</span><b class="text-xs">51. Sấm Địa Minh Lôi</b><small class="text-[10px] opacity-70">Khơi dậy tiếng sấm vang rền trong hiệu ứng thiên tượng.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(51)" title="Phép 52/110"><span class="text-2xl">🌩️</span><b class="text-xs">52. Sấm Cửu Tiêu Lôi</b><small class="text-[10px] opacity-70">Khơi dậy tiếng sấm vang rền trong hiệu ứng thiên tượng.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(52)" title="Phép 53/110"><span class="text-2xl">🌩️</span><b class="text-xs">53. Sấm Phục Ma Lôi</b><small class="text-[10px] opacity-70">Khơi dậy tiếng sấm vang rền trong hiệu ứng thiên tượng.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(53)" title="Phép 54/110"><span class="text-2xl">🌩️</span><b class="text-xs">54. Sấm Chấn Thiên Lôi</b><small class="text-[10px] opacity-70">Khơi dậy tiếng sấm vang rền trong hiệu ứng thiên tượng.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(54)" title="Phép 55/110"><span class="text-2xl">🌩️</span><b class="text-xs">55. Sấm Hổ Khiếu Lôi</b><small class="text-[10px] opacity-70">Khơi dậy tiếng sấm vang rền trong hiệu ứng thiên tượng.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(55)" title="Phép 56/110"><span class="text-2xl">🌩️</span><b class="text-xs">56. Sấm Long Ngâm Lôi</b><small class="text-[10px] opacity-70">Khơi dậy tiếng sấm vang rền trong hiệu ứng thiên tượng.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(56)" title="Phép 57/110"><span class="text-2xl">🌩️</span><b class="text-xs">57. Sấm Bát Hoang Lôi</b><small class="text-[10px] opacity-70">Khơi dậy tiếng sấm vang rền trong hiệu ứng thiên tượng.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(57)" title="Phép 58/110"><span class="text-2xl">🌩️</span><b class="text-xs">58. Sấm Tử Điện Lôi</b><small class="text-[10px] opacity-70">Khơi dậy tiếng sấm vang rền trong hiệu ứng thiên tượng.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(58)" title="Phép 59/110"><span class="text-2xl">🌩️</span><b class="text-xs">59. Sấm Kim Cang Lôi</b><small class="text-[10px] opacity-70">Khơi dậy tiếng sấm vang rền trong hiệu ứng thiên tượng.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(59)" title="Phép 60/110"><span class="text-2xl">🌩️</span><b class="text-xs">60. Sấm Vạn Quân Lôi</b><small class="text-[10px] opacity-70">Khơi dậy tiếng sấm vang rền trong hiệu ứng thiên tượng.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(60)" title="Phép 61/110"><span class="text-2xl">⚡</span><b class="text-xs">61. Sét Tử Điện</b><small class="text-[10px] opacity-70">Phóng ánh chớp huyền ảo, tạo vệt sáng trên bầu trời mô phỏng.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(61)" title="Phép 62/110"><span class="text-2xl">⚡</span><b class="text-xs">62. Sét Bạch Điện</b><small class="text-[10px] opacity-70">Phóng ánh chớp huyền ảo, tạo vệt sáng trên bầu trời mô phỏng.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(62)" title="Phép 63/110"><span class="text-2xl">⚡</span><b class="text-xs">63. Sét Kim Điện</b><small class="text-[10px] opacity-70">Phóng ánh chớp huyền ảo, tạo vệt sáng trên bầu trời mô phỏng.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(63)" title="Phép 64/110"><span class="text-2xl">⚡</span><b class="text-xs">64. Sét Thanh Điện</b><small class="text-[10px] opacity-70">Phóng ánh chớp huyền ảo, tạo vệt sáng trên bầu trời mô phỏng.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(64)" title="Phép 65/110"><span class="text-2xl">⚡</span><b class="text-xs">65. Sét Huyền Điện</b><small class="text-[10px] opacity-70">Phóng ánh chớp huyền ảo, tạo vệt sáng trên bầu trời mô phỏng.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(65)" title="Phép 66/110"><span class="text-2xl">⚡</span><b class="text-xs">66. Sét Lưu Quang Điện</b><small class="text-[10px] opacity-70">Phóng ánh chớp huyền ảo, tạo vệt sáng trên bầu trời mô phỏng.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(66)" title="Phép 67/110"><span class="text-2xl">⚡</span><b class="text-xs">67. Sét Phá Vân Điện</b><small class="text-[10px] opacity-70">Phóng ánh chớp huyền ảo, tạo vệt sáng trên bầu trời mô phỏng.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(67)" title="Phép 68/110"><span class="text-2xl">⚡</span><b class="text-xs">68. Sét Thiên Phạt Điện</b><small class="text-[10px] opacity-70">Phóng ánh chớp huyền ảo, tạo vệt sáng trên bầu trời mô phỏng.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(68)" title="Phép 69/110"><span class="text-2xl">⚡</span><b class="text-xs">69. Sét Cửu U Điện</b><small class="text-[10px] opacity-70">Phóng ánh chớp huyền ảo, tạo vệt sáng trên bầu trời mô phỏng.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(69)" title="Phép 70/110"><span class="text-2xl">⚡</span><b class="text-xs">70. Sét Vạn Tượng Điện</b><small class="text-[10px] opacity-70">Phóng ánh chớp huyền ảo, tạo vệt sáng trên bầu trời mô phỏng.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(70)" title="Phép 71/110"><span class="text-2xl">💧</span><b class="text-xs">71. Nước Cam Lộ Phổ Chiếu</b><small class="text-[10px] opacity-70">Điều khiển dòng nước, thủy triều hoặc màn nước theo ý niệm.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(71)" title="Phép 72/110"><span class="text-2xl">💧</span><b class="text-xs">72. Nước Thủy Kính</b><small class="text-[10px] opacity-70">Điều khiển dòng nước, thủy triều hoặc màn nước theo ý niệm.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(72)" title="Phép 73/110"><span class="text-2xl">💧</span><b class="text-xs">73. Nước Hải Triều</b><small class="text-[10px] opacity-70">Điều khiển dòng nước, thủy triều hoặc màn nước theo ý niệm.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(73)" title="Phép 74/110"><span class="text-2xl">💧</span><b class="text-xs">74. Nước Long Tuyền</b><small class="text-[10px] opacity-70">Điều khiển dòng nước, thủy triều hoặc màn nước theo ý niệm.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(74)" title="Phép 75/110"><span class="text-2xl">💧</span><b class="text-xs">75. Nước Nguyệt Tuyền</b><small class="text-[10px] opacity-70">Điều khiển dòng nước, thủy triều hoặc màn nước theo ý niệm.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(75)" title="Phép 76/110"><span class="text-2xl">💧</span><b class="text-xs">76. Nước Băng Vũ</b><small class="text-[10px] opacity-70">Điều khiển dòng nước, thủy triều hoặc màn nước theo ý niệm.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(76)" title="Phép 77/110"><span class="text-2xl">💧</span><b class="text-xs">77. Nước Sương Hoa</b><small class="text-[10px] opacity-70">Điều khiển dòng nước, thủy triều hoặc màn nước theo ý niệm.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(77)" title="Phép 78/110"><span class="text-2xl">💧</span><b class="text-xs">78. Nước Thủy Mạc</b><small class="text-[10px] opacity-70">Điều khiển dòng nước, thủy triều hoặc màn nước theo ý niệm.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(78)" title="Phép 79/110"><span class="text-2xl">💧</span><b class="text-xs">79. Nước Huyền Thủy</b><small class="text-[10px] opacity-70">Điều khiển dòng nước, thủy triều hoặc màn nước theo ý niệm.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(79)" title="Phép 80/110"><span class="text-2xl">💧</span><b class="text-xs">80. Nước Cửu Hà Quy Nguyên</b><small class="text-[10px] opacity-70">Điều khiển dòng nước, thủy triều hoặc màn nước theo ý niệm.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(80)" title="Phép 81/110"><span class="text-2xl">❄️</span><b class="text-xs">81. Mưa đá &amp; sương Băng Tinh Vũ</b><small class="text-[10px] opacity-70">Triệu sương, tuyết hoặc băng tinh trong cảnh quan giả lập.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(81)" title="Phép 82/110"><span class="text-2xl">❄️</span><b class="text-xs">82. Mưa đá &amp; sương Hàn Sương</b><small class="text-[10px] opacity-70">Triệu sương, tuyết hoặc băng tinh trong cảnh quan giả lập.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(82)" title="Phép 83/110"><span class="text-2xl">❄️</span><b class="text-xs">83. Mưa đá &amp; sương Tuyết Liên</b><small class="text-[10px] opacity-70">Triệu sương, tuyết hoặc băng tinh trong cảnh quan giả lập.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(83)" title="Phép 84/110"><span class="text-2xl">❄️</span><b class="text-xs">84. Mưa đá &amp; sương Ngân Tuyết</b><small class="text-[10px] opacity-70">Triệu sương, tuyết hoặc băng tinh trong cảnh quan giả lập.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(84)" title="Phép 85/110"><span class="text-2xl">❄️</span><b class="text-xs">85. Mưa đá &amp; sương Bạch Sương</b><small class="text-[10px] opacity-70">Triệu sương, tuyết hoặc băng tinh trong cảnh quan giả lập.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(85)" title="Phép 86/110"><span class="text-2xl">❄️</span><b class="text-xs">86. Mưa đá &amp; sương Huyền Băng</b><small class="text-[10px] opacity-70">Triệu sương, tuyết hoặc băng tinh trong cảnh quan giả lập.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(86)" title="Phép 87/110"><span class="text-2xl">❄️</span><b class="text-xs">87. Mưa đá &amp; sương Lưu Sương</b><small class="text-[10px] opacity-70">Triệu sương, tuyết hoặc băng tinh trong cảnh quan giả lập.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(87)" title="Phép 88/110"><span class="text-2xl">❄️</span><b class="text-xs">88. Mưa đá &amp; sương Ngọc Tuyết</b><small class="text-[10px] opacity-70">Triệu sương, tuyết hoặc băng tinh trong cảnh quan giả lập.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(88)" title="Phép 89/110"><span class="text-2xl">❄️</span><b class="text-xs">89. Mưa đá &amp; sương Sương Phủ</b><small class="text-[10px] opacity-70">Triệu sương, tuyết hoặc băng tinh trong cảnh quan giả lập.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(89)" title="Phép 90/110"><span class="text-2xl">❄️</span><b class="text-xs">90. Mưa đá &amp; sương Thiên Hoa Tuyết</b><small class="text-[10px] opacity-70">Triệu sương, tuyết hoặc băng tinh trong cảnh quan giả lập.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(90)" title="Phép 91/110"><span class="text-2xl">🌈</span><b class="text-xs">91. Cầu vồng &amp; ánh sáng Hồng Nghê</b><small class="text-[10px] opacity-70">Hiển hiện quang sắc và cầu vồng sau màn mây mưa.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(91)" title="Phép 92/110"><span class="text-2xl">🌈</span><b class="text-xs">92. Cầu vồng &amp; ánh sáng Tường Quang</b><small class="text-[10px] opacity-70">Hiển hiện quang sắc và cầu vồng sau màn mây mưa.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(92)" title="Phép 93/110"><span class="text-2xl">🌈</span><b class="text-xs">93. Cầu vồng &amp; ánh sáng Thất Sắc Thiên Kiều</b><small class="text-[10px] opacity-70">Hiển hiện quang sắc và cầu vồng sau màn mây mưa.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(93)" title="Phép 94/110"><span class="text-2xl">🌈</span><b class="text-xs">94. Cầu vồng &amp; ánh sáng Lưu Ly Quang</b><small class="text-[10px] opacity-70">Hiển hiện quang sắc và cầu vồng sau màn mây mưa.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(94)" title="Phép 95/110"><span class="text-2xl">🌈</span><b class="text-xs">95. Cầu vồng &amp; ánh sáng Nhật Quang Vũ</b><small class="text-[10px] opacity-70">Hiển hiện quang sắc và cầu vồng sau màn mây mưa.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(95)" title="Phép 96/110"><span class="text-2xl">🌈</span><b class="text-xs">96. Cầu vồng &amp; ánh sáng Nguyệt Hoa Vũ</b><small class="text-[10px] opacity-70">Hiển hiện quang sắc và cầu vồng sau màn mây mưa.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(96)" title="Phép 97/110"><span class="text-2xl">🌈</span><b class="text-xs">97. Cầu vồng &amp; ánh sáng Tinh Hà Quang</b><small class="text-[10px] opacity-70">Hiển hiện quang sắc và cầu vồng sau màn mây mưa.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(97)" title="Phép 98/110"><span class="text-2xl">🌈</span><b class="text-xs">98. Cầu vồng &amp; ánh sáng Vân Quang</b><small class="text-[10px] opacity-70">Hiển hiện quang sắc và cầu vồng sau màn mây mưa.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(98)" title="Phép 99/110"><span class="text-2xl">🌈</span><b class="text-xs">99. Cầu vồng &amp; ánh sáng Kim Hồng</b><small class="text-[10px] opacity-70">Hiển hiện quang sắc và cầu vồng sau màn mây mưa.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(99)" title="Phép 100/110"><span class="text-2xl">🌈</span><b class="text-xs">100. Cầu vồng &amp; ánh sáng Thiên Quang Phổ Chiếu</b><small class="text-[10px] opacity-70">Hiển hiện quang sắc và cầu vồng sau màn mây mưa.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(100)" title="Phép 101/110"><span class="text-2xl">🌤️</span><b class="text-xs">101. Điều hòa Tứ Tượng An Hòa</b><small class="text-[10px] opacity-70">Cân bằng mưa, gió, mây và điện trong một hiệu ứng hài hòa.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(101)" title="Phép 102/110"><span class="text-2xl">🌤️</span><b class="text-xs">102. Điều hòa Ngũ Hành Điều Vũ</b><small class="text-[10px] opacity-70">Cân bằng mưa, gió, mây và điện trong một hiệu ứng hài hòa.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(102)" title="Phép 103/110"><span class="text-2xl">🌤️</span><b class="text-xs">103. Điều hòa Thuận Thời</b><small class="text-[10px] opacity-70">Cân bằng mưa, gió, mây và điện trong một hiệu ứng hài hòa.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(103)" title="Phép 104/110"><span class="text-2xl">🌤️</span><b class="text-xs">104. Điều hòa Thanh Thiên</b><small class="text-[10px] opacity-70">Cân bằng mưa, gió, mây và điện trong một hiệu ứng hài hòa.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(104)" title="Phép 105/110"><span class="text-2xl">🌤️</span><b class="text-xs">105. Điều hòa Thái Hòa</b><small class="text-[10px] opacity-70">Cân bằng mưa, gió, mây và điện trong một hiệu ứng hài hòa.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(105)" title="Phép 106/110"><span class="text-2xl">🌤️</span><b class="text-xs">106. Điều hòa Vạn Tượng</b><small class="text-[10px] opacity-70">Cân bằng mưa, gió, mây và điện trong một hiệu ứng hài hòa.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(106)" title="Phép 107/110"><span class="text-2xl">🌤️</span><b class="text-xs">107. Điều hòa Thiên Hòa</b><small class="text-[10px] opacity-70">Cân bằng mưa, gió, mây và điện trong một hiệu ứng hài hòa.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(107)" title="Phép 108/110"><span class="text-2xl">🌤️</span><b class="text-xs">108. Điều hòa Phong Vũ Đồng Quy</b><small class="text-[10px] opacity-70">Cân bằng mưa, gió, mây và điện trong một hiệu ứng hài hòa.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(108)" title="Phép 109/110"><span class="text-2xl">🌤️</span><b class="text-xs">109. Điều hòa Âm Dương Hợp Khí</b><small class="text-[10px] opacity-70">Cân bằng mưa, gió, mây và điện trong một hiệu ứng hài hòa.</small></button>
+<button type="button" class="feature-action min-h-24 flex flex-col items-center justify-center gap-1 p-2 text-center" onclick="selectLandingSpell(109)" title="Phép 110/110"><span class="text-2xl">🌤️</span><b class="text-xs">110. Điều hòa Càn Khôn Tịnh Hóa</b><small class="text-[10px] opacity-70">Cân bằng mưa, gió, mây và điện trong một hiệu ứng hài hòa.</small></button>
+</div>
+                <div class="rounded-xl bg-slate-900 p-3 mt-4">
+                    <div class="text-sm font-bold text-amber-200 mb-2">🪄 Phép đang chọn / tùy chỉnh</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2"><input id="landing-spell-name" class="feature-field" placeholder="Tên phép tùy chỉnh"><input id="landing-spell-note" class="feature-field" placeholder="Mô tả / lời triệu thỉnh"></div>
+                    <button class="feature-action mt-2 w-full" onclick="castLandingSpell()">👑 Triệu thỉnh & thi triển phép đang chọn</button>
+                    <p id="landing-spell-result" class="text-xs text-amber-200 mt-2" aria-live="polite">Chưa kích hoạt phép.</p>
                 </div>
                 <div id="weather-status" class="mt-4 p-3 bg-slate-950/60 rounded-xl text-xs text-amber-200/80 border border-amber-500/10 text-center">
                     Trạng thái Thiên Đình: Đang hòa bình, chưa phát lệnh thời tiết.
@@ -221,10 +817,19 @@
 
 
 
+
+            <section class="ultra-card p-4 sm:p-5">
+                <div class="flex flex-col sm:flex-row gap-2">
+                    <input id="global-search-input" class="feature-field flex-1" placeholder="🔍 Tìm nhanh toàn hệ thống..." onkeydown="if(event.key==='Enter') globalSearch()">
+                    <button class="feature-action" onclick="globalSearch()">Tìm kiếm</button>
+                </div>
+                <div id="global-search-results" class="mt-3 text-xs text-slate-400" aria-live="polite"></div>
+            </section>
+
             <section class="ultra-card p-5 sm:p-6">
                 <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                    <div><p class="text-[10px] tracking-[.25em] uppercase text-amber-300/70">Trung tâm chức năng</p><h3 class="celestial-font text-amber-200 font-bold text-xl mt-1">12 Điện & Bảo Vật Thiên Đình</h3><p class="text-xs text-slate-400 mt-1">Chọn một chức năng để mở khu vực quản lý tương ứng</p></div>
-                    <span class="text-[10px] rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-emerald-200">12 phân khu</span>
+                    <div><p class="text-[10px] tracking-[.25em] uppercase text-amber-300/70">Trung tâm chức năng</p><h3 class="celestial-font text-amber-200 font-bold text-xl mt-1">Thiên Đình ULTRA 10.0 MAX – Trung tâm quản trị</h3><p class="text-xs text-slate-400 mt-1">Chọn một chức năng để mở khu vực quản lý tương ứng</p></div>
+                    <span class="text-[10px] rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-emerald-200">Mở rộng toàn hệ thống</span>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3" id="feature-grid">
                     <button onclick="openFeature('profile')" class="feature-tile"><span>👑</span><b>Hồ sơ Ngọc Đế</b><small>Thông tin chủ quản, danh hiệu và lời giới thiệu</small></button>
@@ -239,6 +844,17 @@
                     <button onclick="openFeature('treasure')" class="feature-tile"><span>💎</span><b>Kho báu Thiên Đình</b><small>Danh mục bảo vật mẫu và ghi chú</small></button>
                     <button onclick="openFeature('notices')" class="feature-tile"><span>🔔</span><b>Thông báo Thiên Đình</b><small>Tạo và lưu thông báo nội bộ</small></button>
                     <button onclick="openFeature('security')" class="feature-tile"><span>🛡️</span><b>Trung tâm bảo mật</b><small>Trạng thái phiên và hướng dẫn bảo mật</small></button>
+
+                    <button onclick="openFeature('missions')" class="feature-tile"><span>🎯</span><b>Nhiệm vụ & Điểm thưởng</b><small>Nhiệm vụ hằng ngày, nhận điểm uy quyền và tiến cấp</small></button>
+                    <button onclick="openFeature('mapselect')" class="feature-tile"><span>🗺️</span><b>Bản đồ Tam Giới nâng cao</b><small>Chọn khu vực Thiên Giới, Nhân Gian, Địa Phủ</small></button>
+                    <button onclick="openFeature('stats')" class="feature-tile"><span>📊</span><b>Trung tâm thống kê</b><small>Tổng quan hoạt động và biểu đồ dữ liệu</small></button>
+                    <button onclick="openFeature('events')" class="feature-tile"><span>📅</span><b>Lịch sự kiện & Nhắc việc</b><small>Tạo sự kiện và theo dõi công việc</small></button>
+                    <button onclick="openFeature('roles')" class="feature-tile"><span>🛡️</span><b>Phân quyền quản trị</b><small>Vai trò Ngọc Đế, Thiên Tướng, Tiên Quan</small></button>
+                    <button onclick="openFeature('backup')" class="feature-tile"><span>💾</span><b>Sao lưu & Khôi phục</b><small>Xuất hoặc nhập dữ liệu cục bộ dạng JSON</small></button>
+                    <button onclick="openFeature('search')" class="feature-tile"><span>🔍</span><b>Tìm kiếm toàn hệ thống</b><small>Tìm nhanh nhiệm vụ, sắc lệnh, thông báo, bảo vật</small></button>
+                    <button onclick="openFeature('audit')" class="feature-tile"><span>🔐</span><b>Nhật ký hoạt động</b><small>Theo dõi các thao tác quản trị trong ứng dụng</small></button>
+                    <button onclick="openFeature('customize')" class="feature-tile"><span>🎨</span><b>Tùy chỉnh giao diện</b><small>Chọn tông màu và giảm hiệu ứng chuyển động</small></button>
+                    <button onclick="openFeature('treasureplus')" class="feature-tile"><span>💎</span><b>Quản lý bảo vật nâng cao</b><small>Thêm bảo vật, cấp độ, giá trị và chủ sở hữu</small></button>
                 </div>
                 <div id="feature-panel" class="hidden mt-5 rounded-2xl border border-amber-400/20 bg-slate-950/70 p-4 sm:p-6" aria-live="polite">
                     <div class="flex items-center justify-between gap-3 mb-4"><h4 id="feature-title" class="text-lg font-bold text-amber-200"></h4><button onclick="closeFeature()" class="rounded-lg border border-slate-700 px-3 py-1.5 text-xs text-slate-300 hover:bg-slate-800">Đóng ✕</button></div>
@@ -255,7 +871,7 @@
         // Tạo hiệu ứng sao băng ngẫu nhiên khi vào trang
         function initShootingStars() {
             const container = document.getElementById("stars-container");
-            const starCount = 12; // Số lượng sao băng xuất hiện
+            const starCount = window.matchMedia("(max-width: 640px)").matches ? 2 : 4; // Giảm hạt để tránh giật
 
             for (let i = 0; i < starCount; i++) {
                 const star = document.createElement("div");
@@ -265,17 +881,29 @@
                 const topPos = Math.random() * 80; // Trải đều từ trên xuống
                 const leftPos = Math.random() * 50 + 50; // Lệch về phía bên phải màn hình
                 const width = Math.random() * 80 + 50; // Độ dài vệt sao băng (50px - 130px)
-                const duration = Math.random() * 2.5 + 1.5; // Tốc độ bay (1.5s - 4s)
-                const delay = Math.random() * 5; // Thời gian chờ trước khi bay lại
+                const duration = Math.random() * 2 + 3; // Chuyển động chậm, nhẹ
+                const delay = Math.random() * 8; // Giãn chu kỳ để giảm tải
 
                 star.style.top = `${topPos}%`;
                 star.style.left = `${leftPos}%`;
                 star.style.width = `${width}px`;
-                star.style.animation = `shootingStar ${duration}s ease-in-out ${delay}s infinite`;
+                star.style.animation = `shootingStar ${duration}s ease-in-out ${delay}s 1`;
 
                 container.appendChild(star);
             }
         }
+
+        // Hiệu ứng phản hồi trực tiếp khi nhập tài khoản và mật khẩu.
+        window.addEventListener("DOMContentLoaded", () => {
+            document.querySelectorAll(".login-field").forEach(field => {
+                const wrap = field.closest(".login-field-wrap");
+                const sync = () => field.classList.toggle("has-value", field.value.length > 0);
+                field.addEventListener("focus", () => wrap && wrap.classList.add("is-focused"));
+                field.addEventListener("blur", () => wrap && wrap.classList.remove("is-focused"));
+                field.addEventListener("input", sync);
+                sync();
+            });
+        });
 
         // Chạy khởi tạo sao băng khi tải trang
         window.addEventListener("DOMContentLoaded", initShootingStars);
@@ -352,10 +980,13 @@
             } else {
                 errorEl.textContent = "Sai tài khoản hoặc mật khẩu thiên đình!";
                 errorEl.classList.remove("hidden");
+                const card = document.querySelector(".login-hd-card");
+                if (card) { card.classList.remove("login-shake"); void card.offsetWidth; card.classList.add("login-shake"); }
             }
         }
 
         function handleLogout() {
+            try { logActivity("Đăng xuất phiên giao diện"); } catch(e) {}
             document.getElementById("dashboard-screen").classList.add("hidden");
             document.getElementById("login-screen").classList.remove("hidden");
             document.getElementById("username").value = "";
@@ -367,7 +998,7 @@
         function triggerWeather(type) {
             const statusEl = document.getElementById("weather-status");
             const icons = { "Mưa": "🌧️", "Gió": "💨", "Bão": "🌪️", "Sấm Sét": "⚡" };
-            statusEl.innerHTML = `✨ <b>Thiên Đình Sắc Lệnh:</b> Ngọc Đế vừa kích hoạt phép <b>${type} ${icons[type]}</b> toàn cầu thành công!`; recordDecree("Thần phép", type);
+            statusEl.innerHTML = `✨ <b>Thiên Đình Sắc Lệnh:</b> Ngọc Đế vừa triệu thỉnh thần phép <b>${type} ${icons[type]}</b> trong mô phỏng thành công!`; recordDecree("Triệu thỉnh thần phép", type); logActivity("Kích hoạt thời tiết mô phỏng: "+type);
             statusEl.classList.add("border-amber-400/50");
             setTimeout(() => statusEl.classList.remove("border-amber-400/50"), 1000);
         }
@@ -411,6 +1042,8 @@
             };
         }
         function updateUltraClocks() {
+            const dashboard = document.getElementById("dashboard-screen");
+            if (!dashboard || dashboard.classList.contains("hidden")) return;
             const now = new Date();
             const humanTime = now.toLocaleTimeString("vi-VN", { hour12: false });
             const humanDate = now.toLocaleDateString("vi-VN", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
@@ -423,10 +1056,14 @@
             if (humanDateEl) humanDateEl.textContent = humanDate;
             if (heavenClock) heavenClock.textContent = heaven.time;
             if (heavenDateEl) heavenDateEl.textContent = heaven.date;
+            if (document.getElementById("feature-human-clock")) updateFeatureClock();
         }
         window.addEventListener("DOMContentLoaded", () => {
             updateUltraClocks();
-            setInterval(updateUltraClocks, 1000);
+            setInterval(() => {
+                const dashboard = document.getElementById("dashboard-screen");
+                if (dashboard && !dashboard.classList.contains("hidden")) updateUltraClocks();
+            }, 1000);
         });
 
 
@@ -440,17 +1077,28 @@
         function openFeature(key) {
             const panel=document.getElementById("feature-panel"), title=document.getElementById("feature-title"), body=document.getElementById("feature-content");
             const views = {
-                profile: ["👑 Hồ sơ Ngọc Đế", `<div class="grid sm:grid-cols-2 gap-3"><label class="text-xs">Danh xưng<input id="god-title" class="feature-field mt-1" value="${esc(FEATURE_STORE.get("godTitle","Ngọc Đế"))}"></label><label class="text-xs">Tên hiển thị<input id="god-name" class="feature-field mt-1" value="${esc(FEATURE_STORE.get("godName","Chủ quản Thiên Đình"))}"></label></div><button class="feature-action mt-3" onclick="saveProfile()">Lưu hồ sơ</button>`],
+                profile: ["👑 Hồ sơ Ngọc Đế nâng cao", `<div class="flex flex-col sm:flex-row gap-4 items-start"><div class="w-20 h-20 rounded-full border border-amber-400/40 bg-slate-900 flex items-center justify-center text-4xl overflow-hidden" id="god-avatar-preview">${FEATURE_STORE.get("godAvatar","")?`<img src="${esc(FEATURE_STORE.get("godAvatar",""))}" alt="Ảnh đại diện" class="w-full h-full object-cover">`:"👑"}</div><div class="grid sm:grid-cols-2 gap-3 flex-1 w-full"><label class="text-xs">Danh xưng<input id="god-title" class="feature-field mt-1" value="${esc(FEATURE_STORE.get("godTitle","Ngọc Đế"))}"></label><label class="text-xs">Tên hiển thị<input id="god-name" class="feature-field mt-1" value="${esc(FEATURE_STORE.get("godName","Chủ quản Thiên Đình"))}"></label><label class="text-xs sm:col-span-2">Đường dẫn ảnh đại diện<input id="god-avatar" class="feature-field mt-1" placeholder="https://..." value="${esc(FEATURE_STORE.get("godAvatar",""))}"></label></div></div><div class="grid sm:grid-cols-3 gap-2 mt-4"><div class="rounded-lg bg-slate-900 p-3"><small class="text-slate-400">Điểm uy quyền</small><b class="block text-amber-200 text-lg">${Number(FEATURE_STORE.get("authorityPoints",0)).toLocaleString("vi-VN")}</b></div><div class="rounded-lg bg-slate-900 p-3"><small class="text-slate-400">Cấp bậc</small><b class="block text-amber-200">${esc(getAuthorityRank(FEATURE_STORE.get("authorityPoints",0)))}</b></div><div class="rounded-lg bg-slate-900 p-3"><small class="text-slate-400">Vai trò</small><b class="block text-amber-200">${esc(FEATURE_STORE.get("role","Ngọc Đế"))}</b></div></div><button class="feature-action mt-3" onclick="saveProfile()">Lưu hồ sơ</button>`],
                 palace: ["🏯 Đại Điện Thiên Đình", `<div class="grid sm:grid-cols-3 gap-3">${["Điện Lăng Tiêu","Điện Thời Gian","Điện Sắc Lệnh","Điện Long Thần","Điện Bảo Khố","Điện Thiên Văn"].map(x=>`<div class="rounded-xl bg-slate-900 p-4 border border-slate-700"><b class="text-amber-200">${x}</b><p class="text-xs text-slate-500 mt-2">Phân khu quản lý mô phỏng</p></div>`).join("")}</div>`],
                 calendar: ["📅 Lịch Thiên Giới", `<div class="flex flex-wrap gap-3 items-center"><input type="date" id="heaven-date" class="feature-field max-w-xs" value="${new Date().toISOString().slice(0,10)}"><input id="calendar-note" class="feature-field flex-1 min-w-[180px]" placeholder="Ghi chú sự kiện..."><button class="feature-action" onclick="saveCalendarNote()">Thêm ghi chú</button></div><div id="calendar-notes" class="mt-4 space-y-2">${renderCalendarNotes()}</div>`],
                 clock: ["⏳ Đồng hồ Thiên Mệnh", `<div class="grid sm:grid-cols-2 gap-3"><div class="rounded-xl bg-sky-950/40 p-5"><p class="text-xs text-sky-200">Nhân Gian</p><div id="feature-human-clock" class="text-3xl font-bold mt-2"></div><p class="text-xs text-slate-400">Giờ thiết bị hiện tại</p></div><div class="rounded-xl bg-amber-950/40 p-5"><p class="text-xs text-amber-200">Thiên Giới (mô phỏng)</p><div id="feature-heaven-clock" class="text-3xl font-bold mt-2"></div><p id="feature-heaven-date" class="text-xs text-amber-200/80 mt-1">Thiên lịch riêng · mô phỏng</p></div></div>`],
-                decrees: ["📜 Sổ ghi sắc lệnh", `<p class="text-xs text-slate-400 mb-3">Lịch sử lệnh được lưu trên trình duyệt này.</p><div id="decree-list" class="space-y-2">${renderDecrees()}</div><button class="feature-action mt-3" onclick="clearDecrees()">Xóa lịch sử</button>`],
+                decrees: ["📜 Sổ ghi sắc lệnh", `<p class="text-xs text-slate-400 mb-3">Lịch sử lệnh được lưu trên trình duyệt này.</p><input class="feature-field mb-3" placeholder="Tìm theo loại lệnh hoặc nội dung..." oninput="filterDecrees(this.value)"><div id="decree-list" class="space-y-2">${renderDecrees()}</div><button class="feature-action mt-3" onclick="clearDecrees()">Xóa lịch sử</button>`],
                 map: ["🌌 Bản đồ Tam Giới", `<div class="grid md:grid-cols-3 gap-3 text-center">${[["☁️","Thiên Giới","Đại Điện · Thiên Quan · Long Cung"],["🌏","Nhân Gian","195 quốc gia · Thành thị · Núi sông"],["🔥","Địa Giới","Minh Điện · Luân Hồi · U Minh"]].map((x,i)=>`<div class="rounded-2xl border border-amber-400/20 bg-slate-900 p-5"><div class="text-4xl">${x[0]}</div><b class="block text-amber-200 mt-2">${x[1]}</b><p class="text-xs text-slate-400 mt-2">${x[2]}</p></div>`).join("")}</div><p class="text-xs text-slate-500 mt-3">Sơ đồ minh họa trong ứng dụng, không phải bản đồ địa lý định vị.</p>`],
-                dragons: ["🐉 Hệ thống Long Thần", `<div class="grid sm:grid-cols-2 gap-2">${["Thanh Long – Đông Phương","Bạch Long – Tây Phương","Xích Long – Nam Phương","Hắc Long – Bắc Phương","Kim Long – Trung Thiên","Ứng Long – Thiên Môn"].map((x,i)=>`<div class="rounded-xl bg-slate-900 p-3 border border-slate-700 flex justify-between gap-2"><span>🐉 ${x}</span><span class="text-emerald-300 text-xs">Trực điện</span></div>`).join("")}</div>`],
-                magic: ["⚡ Bảng điều khiển thần phép", `<div class="grid grid-cols-2 sm:grid-cols-4 gap-2">${["Mưa 🌧️","Gió 💨","Bão 🌪️","Sấm Sét ⚡","Ánh Sáng ✨","Mây ☁️","Sương 🌫️","Cầu Vồng 🌈"].map(x=>`<button class="feature-action" onclick="runMagic('${x.replace(/'/g,"")}')">${x}</button>`).join("")}</div><p id="magic-result" class="mt-4 text-amber-200">Chưa kích hoạt phép.</p><p class="text-xs text-slate-500 mt-2">Hiệu ứng chỉ ghi nhận trong ứng dụng, không tác động thời tiết thật.</p>`],
+                dragons: ["🐉 Quản lý Long Thần & Thần Tướng", `<div class="flex flex-col sm:flex-row gap-2 mb-3"><input id="dragon-name" class="feature-field flex-1" placeholder="Tên Long Thần / Thần Tướng"><select id="dragon-status" class="feature-field sm:max-w-44"><option>Trực điện</option><option>Nghỉ nhiệm vụ</option><option>Tuần tra</option></select><button class="feature-action" onclick="addDragon()">Thêm</button></div><div id="dragon-list" class="grid sm:grid-cols-2 gap-2">${renderDragons()}</div>`],
+                magic: ["⚡ Phép Tùy Chỉnh & Kêu Gọi Thần Mưa Gió Bão Sấm Sét", `<div class="rounded-xl border border-amber-400/20 bg-slate-900/70 p-3 mb-4"><div class="text-sm font-bold text-amber-200 mb-2">👑 Triệu thỉnh Thần Tướng điều khiển thiên tượng</div><div class="grid sm:grid-cols-3 gap-2"><label class="text-xs text-slate-300">Thần được triệu thỉnh<select id="weather-deity" class="feature-field mt-1"><option>Thần Vũ Sư – Thần Mưa</option><option>Phong Bá – Thần Gió</option><option>Vân Sư – Thần Mây</option><option>Lôi Công – Thần Sấm</option><option>Điện Mẫu – Thần Sét</option><option>Long Vương – Thần Thủy</option><option>Ứng Long – Thần Bão</option></select></label><label class="text-xs text-slate-300">Phạm vi<select id="weather-scope" class="feature-field mt-1"><option>Toàn Thiên Đình</option><option>Thiên Giới</option><option>Nhân Gian</option><option>Địa Phủ</option><option>Khu vực đang chọn</option></select></label><label class="text-xs text-slate-300">Cường độ<select id="weather-power" class="feature-field mt-1"><option>Nhẹ</option><option selected>Vừa</option><option>Mạnh</option><option>Thần cấp</option></select></label></div></div><div class="text-xs text-slate-400 mb-2">Danh sách đầy đủ 110 phép: 10 phép gốc + 100 phép mới, mỗi phép có tên riêng. Chọn bất kỳ phép nào để tùy chỉnh và triệu thỉnh. – chọn nhanh hoặc chỉnh tên và mô tả phép bên dưới.</div><div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-2">${CUSTOM_SPELLS.map((x,i)=>`<button class="feature-action min-h-20 flex flex-col items-center justify-center gap-1" onclick="selectCustomSpell(${i})" title="Phép ${i+1}/110"><span class="text-xl">${x[1]}</span><b class="text-xs">${x[0]}</b><small class="text-[10px] opacity-70">${x[2]}</small></button>`).join("")}</div><div class="rounded-xl bg-slate-900 p-3 mt-4"><div class="text-sm font-bold text-amber-200 mb-2">🪄 Tùy chỉnh phép đang chọn</div><div class="grid sm:grid-cols-2 gap-2"><input id="custom-spell-name" class="feature-field" placeholder="Tên phép tùy chỉnh"><input id="custom-spell-note" class="feature-field" placeholder="Mô tả / lời triệu thỉnh"></div><button class="feature-action mt-2" onclick="castCustomSpell()">👑 Triệu thỉnh & thi triển</button></div><div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-4">${["Mưa 🌧️","Gió 💨","Bão 🌪️","Sấm Sét ⚡","Ánh Sáng ✨","Mây ☁️","Sương 🌫️","Cầu Vồng 🌈"].map(x=>`<button class="feature-action" onclick="runMagic('${x.replace(/'/g,"")}')">${x}</button>`).join("")}</div><p id="magic-result" class="mt-4 text-amber-200" aria-live="polite">Chưa kích hoạt phép.</p><div class="mt-4"><b class="text-xs text-amber-200">📜 Lịch sử triệu thỉnh gần đây</b><div id="magic-history" class="mt-2 space-y-2">${renderMagicHistory()}</div></div><p class="text-xs text-slate-500 mt-3">Các phép và lời triệu thỉnh chỉ là mô phỏng trong ứng dụng, không thể điều khiển thời tiết hoặc tác động môi trường thực tế.</p>`],
                 ranking: ["🏆 Bảng xếp hạng thần tiên", `<div class="space-y-2">${["Ngọc Đế","Thái Thượng Lão Quân","Tây Vương Mẫu","Đông Hải Long Vương","Na Tra"].map((x,i)=>`<div class="flex justify-between rounded-lg bg-slate-900 p-3"><span>${["🥇","🥈","🥉","🏅","🏅"][i]} ${x}</span><span class="text-amber-200">Cấp ${5-i}</span></div>`).join("")}</div><p class="text-xs text-slate-500 mt-2">Danh sách thứ hạng minh họa, chưa liên kết tài khoản người chơi.</p>`],
                 treasure: ["💎 Kho báu Thiên Đình", `<div class="grid sm:grid-cols-2 gap-3">${["Ngọc Tỷ Truyền Quốc","Vương Miện Thiên Giới","Bàn Đào Tiên","Đan Trường Sinh","Kiếm Thiên Mệnh","Long Châu"].map(x=>`<div class="rounded-xl border border-amber-400/20 bg-slate-900 p-4"><span class="text-2xl">💎</span><b class="block text-amber-100 mt-2">${x}</b><p class="text-xs text-slate-500 mt-1">Bảo vật danh mục</p></div>`).join("")}</div>`],
                 notices: ["🔔 Thông báo Thiên Đình", `<div class="flex flex-col sm:flex-row gap-2"><input id="notice-input" class="feature-field flex-1" placeholder="Nhập thông báo nội bộ..."><button class="feature-action" onclick="addNotice()">Đăng thông báo</button></div><div id="notice-list" class="mt-4 space-y-2">${renderNotices()}</div>`],
+
+                missions: ["🎯 Nhiệm vụ, điểm thưởng & cấp bậc Thiên Tôn", `<div class="grid sm:grid-cols-3 gap-3 mb-4"><div class="rounded-xl bg-slate-900 p-4"><small class="text-slate-400">Điểm uy quyền</small><div id="authority-points" class="text-2xl font-bold text-amber-200">${FEATURE_STORE.get("authorityPoints",0).toLocaleString("vi-VN")}</div></div><div class="rounded-xl bg-slate-900 p-4"><small class="text-slate-400">Cấp bậc hiện tại</small><div id="authority-rank" class="text-xl font-bold text-amber-200">${esc(getAuthorityRank(FEATURE_STORE.get("authorityPoints",0)))}</div></div><div class="rounded-xl bg-slate-900 p-4"><small class="text-slate-400">Nhiệm vụ hoàn thành</small><div id="mission-count" class="text-2xl font-bold text-emerald-300">${FEATURE_STORE.get("missions",[]).filter(x=>x.done).length}</div></div></div><div class="flex flex-col sm:flex-row gap-2 mb-3"><input id="mission-input" class="feature-field flex-1" placeholder="Tên nhiệm vụ mới..."><input id="mission-reward" type="number" min="1" max="1000000" value="100" class="feature-field sm:max-w-32"><button class="feature-action" onclick="addMission()">Tạo nhiệm vụ</button></div><div id="mission-list" class="space-y-2">${renderMissions()}</div><p class="text-xs text-slate-500 mt-3">Điểm và cấp bậc là dữ liệu mô phỏng lưu trên trình duyệt. Mỗi nhiệm vụ chỉ nhận thưởng một lần.</p>`],
+                mapselect: ["🗺️ Bản đồ Tam Giới – Chọn khu vực", `<div class="grid md:grid-cols-3 gap-3">${[["Thiên Giới","☁️","Lăng Tiêu Bảo Điện","Thiên Hà","Long Cung"],["Nhân Gian","🌏","Đông Phương","Tây Vực","Nam Thiệm Bộ Châu"],["Địa Phủ","🔥","Minh Điện","Vong Xuyên","Luân Hồi Đài"]].map((g,i)=>`<div class="rounded-xl border border-amber-400/20 bg-slate-900 p-4"><div class="text-3xl">${g[1]}</div><b class="text-amber-200">${g[0]}</b><div class="mt-3 space-y-2">${g.slice(2).map(area=>`<button class="feature-action w-full text-left" onclick="selectRealm('${g[0]}','${area}')">${area}</button>`).join("")}</div></div>`).join("")}</div><p id="realm-selection" class="mt-4 text-amber-200">Khu vực đang chọn: ${esc(FEATURE_STORE.get("selectedRealm","Chưa chọn"))}</p><p class="text-xs text-slate-500 mt-2">Bản đồ phân khu minh họa, không định vị địa lý thực tế.</p>`],
+                stats: ["📊 Trung tâm thống kê", `<div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">${[["Sắc lệnh",FEATURE_STORE.get("decrees",[]).length],["Bảo vật",FEATURE_STORE.get("treasures",[]).length],["Thông báo",FEATURE_STORE.get("notices",[]).length],["Nhiệm vụ",FEATURE_STORE.get("missions",[]).length]].map(x=>`<div class="rounded-xl bg-slate-900 p-4"><small class="text-slate-400">${x[0]}</small><div class="text-2xl text-amber-200 font-bold">${x[1]}</div></div>`).join("")}</div><div class="mt-5 rounded-xl bg-slate-900 p-4"><b class="text-amber-200">Hoạt động theo nhóm dữ liệu</b><div class="mt-3 space-y-3">${[["Sắc lệnh",FEATURE_STORE.get("decrees",[]).length],["Bảo vật",FEATURE_STORE.get("treasures",[]).length],["Thông báo",FEATURE_STORE.get("notices",[]).length],["Nhiệm vụ",FEATURE_STORE.get("missions",[]).length]].map(x=>`<div><div class="flex justify-between text-xs mb-1"><span>${x[0]}</span><span>${x[1]}</span></div><div class="h-2 rounded-full bg-slate-700 overflow-hidden"><div class="h-full bg-amber-400" style="width:${Math.min(100,x[1]*10)}%"></div></div></div>`).join("")}</div></div><p class="text-xs text-slate-500 mt-3">Thống kê trực tiếp từ dữ liệu cục bộ hiện có; không phải dữ liệu máy chủ.</p>`],
+                events: ["📅 Lịch sự kiện & Nhắc việc", `<div class="grid sm:grid-cols-3 gap-2"><input id="event-date" type="date" class="feature-field" value="${new Date().toISOString().slice(0,10)}"><input id="event-name" class="feature-field sm:col-span-2" placeholder="Tên sự kiện hoặc việc cần làm"></div><button class="feature-action mt-2" onclick="addEvent()">Thêm sự kiện</button><div id="event-list" class="mt-4 space-y-2">${renderEvents()}</div>`],
+                roles: ["🛡️ Phân quyền quản trị", `<p class="text-xs text-slate-400 mb-3">Chọn vai trò mô phỏng cho phiên hiện tại.</p><select id="role-select" class="feature-field max-w-sm" onchange="setRole(this.value)">${["Ngọc Đế","Thiên Tướng","Tiên Quan"].map(x=>`<option ${FEATURE_STORE.get("role","Ngọc Đế")===x?"selected":""}>${x}</option>`).join("")}</select><div class="rounded-xl bg-slate-900 p-4 mt-3"><b class="text-amber-200">Quyền của vai trò</b><div id="role-description" class="text-xs text-slate-300 mt-2">${esc(roleDescription(FEATURE_STORE.get("role","Ngọc Đế")))}</div></div><p class="text-xs text-rose-300 mt-3">Lưu ý: phân quyền giao diện không thay thế kiểm soát truy cập phía máy chủ.</p>`],
+                backup: ["💾 Sao lưu & Khôi phục dữ liệu", `<p class="text-xs text-slate-400 mb-3">Sao lưu các dữ liệu có tiền tố cthl_ trong trình duyệt này.</p><button class="feature-action" onclick="exportBackup()">⬇ Xuất bản sao lưu JSON</button><div class="mt-4"><label class="text-xs text-slate-300">Chọn tệp JSON để khôi phục<input id="backup-file" type="file" accept="application/json,.json" class="feature-field mt-2" onchange="importBackup(event)"></label></div><p id="backup-status" class="text-xs text-emerald-300 mt-3"></p><p class="text-xs text-rose-300 mt-2">Khôi phục sẽ ghi đè các mục dữ liệu trùng khóa. Hãy sao lưu trước khi nhập.</p>`],
+                search: ["🔍 Tìm kiếm toàn hệ thống", `<input id="feature-search-input" class="feature-field" placeholder="Nhập từ khóa..." oninput="searchAll(this.value)"><div id="feature-search-results" class="mt-3 space-y-2"></div>`],
+                audit: ["🔐 Nhật ký hoạt động", `<div id="audit-list" class="space-y-2">${renderAudit()}</div><button class="feature-action mt-3" onclick="clearAudit()">Xóa nhật ký</button><p class="text-xs text-slate-500 mt-2">Nhật ký chỉ ghi nhận thao tác trong trình duyệt hiện tại.</p>`],
+                customize: ["🎨 Tùy chỉnh giao diện", `<label class="text-xs">Tông màu nhấn<select id="accent-select" class="feature-field mt-1" onchange="setAccent(this.value)"><option value="gold">Hoàng kim</option><option value="cyan">Thiên thanh</option><option value="violet">Tử kim</option></select></label><label class="flex items-center gap-2 text-xs mt-4"><input type="checkbox" onchange="toggleMotion(this.checked)" ${FEATURE_STORE.get("reducedMotion",false)?"checked":""}> Giảm hiệu ứng chuyển động</label><p class="text-xs text-slate-500 mt-3">Tùy chỉnh được lưu trên trình duyệt này.</p>`],
+                treasureplus: ["💎 Quản lý bảo vật nâng cao", `<div class="grid sm:grid-cols-2 gap-2"><input id="treasure-name" class="feature-field" placeholder="Tên bảo vật"><input id="treasure-owner" class="feature-field" placeholder="Chủ sở hữu"><input id="treasure-level" type="number" min="1" max="99" value="1" class="feature-field" placeholder="Cấp độ"><input id="treasure-value" type="number" min="0" value="1000" class="feature-field" placeholder="Giá trị"></div><button class="feature-action mt-2" onclick="addTreasure()">Thêm bảo vật</button><div id="treasure-plus-list" class="mt-4 space-y-2">${renderTreasures()}</div>`],
                 security: ["🛡️ Trung tâm bảo mật", `<div class="rounded-xl border border-emerald-400/20 bg-emerald-950/20 p-4"><b class="text-emerald-300">● Phiên quản trị đang hoạt động</b><p class="text-xs text-slate-400 mt-2">Đăng nhập một tài khoản ở giao diện hiện tại.</p></div><ul class="list-disc pl-5 text-xs text-slate-400 mt-4 space-y-2"><li>Không chia sẻ mật khẩu hoặc đăng tải thông tin đăng nhập.</li><li>Đăng xuất khi dùng chung thiết bị.</li><li>Đăng nhập phía trình duyệt chỉ phù hợp bản demo. Muốn bảo vệ thật cần xác thực phía máy chủ.</li><li>Dữ liệu ghi chú hiện lưu cục bộ trong trình duyệt.</li></ul><button class="feature-action mt-4" onclick="handleLogout()">Đăng xuất ngay</button>`]
             };
             const view=views[key]; if(!view) return;
@@ -462,7 +1110,8 @@
         function saveProfile(){
             FEATURE_STORE.set("godTitle",document.getElementById("god-title").value);
             FEATURE_STORE.set("godName",document.getElementById("god-name").value);
-            alert("Đã lưu hồ sơ trên trình duyệt này.");
+            const avatar=document.getElementById("god-avatar"); if(avatar) FEATURE_STORE.set("godAvatar",avatar.value.trim());
+            logActivity("Cập nhật hồ sơ Ngọc Đế"); alert("Đã lưu hồ sơ trên trình duyệt này.");
         }
         function renderCalendarNotes(){ return FEATURE_STORE.get("calendarNotes",[]).map(n=>`<div class="rounded-lg bg-slate-900 p-3"><b class="text-amber-200">${esc(n.date)}</b><p>${esc(n.note)}</p></div>`).join("") || '<p class="text-xs text-slate-500">Chưa có ghi chú.</p>'; }
         function saveCalendarNote(){
@@ -471,11 +1120,48 @@
             document.getElementById("calendar-notes").innerHTML=renderCalendarNotes(); document.getElementById("calendar-note").value="";
         }
         function renderDecrees(){ return FEATURE_STORE.get("decrees",[]).map(d=>`<div class="rounded-lg bg-slate-900 p-3"><b class="text-amber-200">${esc(d.type)}</b><p class="text-xs text-slate-400">${esc(d.time)} · ${esc(d.detail)}</p></div>`).join("") || '<p class="text-xs text-slate-500">Chưa có sắc lệnh nào. Các lệnh mới sẽ xuất hiện tại đây.</p>'; }
-        function recordDecree(type,detail){ const a=FEATURE_STORE.get("decrees",[]); a.unshift({type,detail,time:new Date().toLocaleString("vi-VN")}); FEATURE_STORE.set("decrees",a.slice(0,100)); }
+        function recordDecree(type,detail){ logActivity("Ban hành sắc lệnh: "+type); const a=FEATURE_STORE.get("decrees",[]); a.unshift({type,detail,time:new Date().toLocaleString("vi-VN")}); FEATURE_STORE.set("decrees",a.slice(0,100)); }
         function clearDecrees(){ if(confirm("Xóa toàn bộ lịch sử sắc lệnh?")){FEATURE_STORE.set("decrees",[]);document.getElementById("decree-list").innerHTML=renderDecrees();} }
-        function renderNotices(){ return FEATURE_STORE.get("notices",[]).map(n=>`<div class="rounded-lg bg-slate-900 p-3"><p>${esc(n.text)}</p><small class="text-slate-500">${esc(n.time)}</small></div>`).join("") || '<p class="text-xs text-slate-500">Chưa có thông báo.</p>'; }
-        function addNotice(){ const input=document.getElementById("notice-input"), text=input.value.trim(); if(!text)return; const a=FEATURE_STORE.get("notices",[]); a.unshift({text,time:new Date().toLocaleString("vi-VN")}); FEATURE_STORE.set("notices",a.slice(0,100)); document.getElementById("notice-list").innerHTML=renderNotices(); }
-        function runMagic(name){ document.getElementById("magic-result").textContent="Đã ghi nhận phép "+name+" trong mô phỏng Thiên Đình."; recordDecree("Thần phép",name); }
+        function renderNotices(){ return FEATURE_STORE.get("notices",[]).map((n,i)=>`<div class="rounded-lg bg-slate-900 p-3 flex justify-between gap-2"><div><p>${esc(n.text)}</p><small class="text-slate-500">${esc(n.time)} · ${n.read?"Đã đọc":"Chưa đọc"}</small></div>${n.read?"":`<button class="feature-action" onclick="markNoticeRead(${i})">Đã đọc</button>`}</div>`).join("") || '<p class="text-xs text-slate-500">Chưa có thông báo.</p>'; }
+        function markNoticeRead(i){const a=FEATURE_STORE.get("notices",[]);if(a[i])a[i].read=true;FEATURE_STORE.set("notices",a);const el=document.getElementById("notice-list");if(el)el.innerHTML=renderNotices();logActivity("Đánh dấu thông báo đã đọc");}
+        function addNotice(){ const input=document.getElementById("notice-input"), text=input.value.trim(); if(!text)return; const a=FEATURE_STORE.get("notices",[]); a.unshift({text,time:new Date().toLocaleString("vi-VN"),read:false}); FEATURE_STORE.set("notices",a.slice(0,100)); document.getElementById("notice-list").innerHTML=renderNotices(); }
+        const CUSTOM_SPELLS = [["Mưa Linh Vũ","🌧️","Gọi mưa dịu"],["Mưa Cam Lộ","💧","Mưa ban phúc"],["Phong Vân","💨","Triệu phong"],["Gió Thuận Thiên","🍃","Gió ôn hòa"],["Bão Long Quyển","🌪️","Gọi bão mô phỏng"],["Lôi Đình","⚡","Triệu sấm"],["Thiên Lôi Chấn","🌩️","Sấm vang"],["Điện Quang","✨","Chớp sáng"],["Vân Vũ Hợp Nhất","☁️","Mây và mưa"],["Tứ Tượng Điều Hòa","🌈","Điều hòa thiên tượng"],["Mưa Ngọc Vũ","🌧️","Triệu mưa theo nhịp linh khí, tạo màn mưa dịu trong vùng được chọn."],["Mưa Thanh Vũ","🌧️","Triệu mưa theo nhịp linh khí, tạo màn mưa dịu trong vùng được chọn."],["Mưa Ngân Vũ","🌧️","Triệu mưa theo nhịp linh khí, tạo màn mưa dịu trong vùng được chọn."],["Mưa Tinh Vũ","🌧️","Triệu mưa theo nhịp linh khí, tạo màn mưa dịu trong vùng được chọn."],["Mưa Phúc Vũ","🌧️","Triệu mưa theo nhịp linh khí, tạo màn mưa dịu trong vùng được chọn."],["Mưa Tịnh Vũ","🌧️","Triệu mưa theo nhịp linh khí, tạo màn mưa dịu trong vùng được chọn."],["Mưa Hoa Vũ","🌧️","Triệu mưa theo nhịp linh khí, tạo màn mưa dịu trong vùng được chọn."],["Mưa Mộc Vũ","🌧️","Triệu mưa theo nhịp linh khí, tạo màn mưa dịu trong vùng được chọn."],["Mưa Thiên Vũ","🌧️","Triệu mưa theo nhịp linh khí, tạo màn mưa dịu trong vùng được chọn."],["Mưa Long Vũ","🌧️","Triệu mưa theo nhịp linh khí, tạo màn mưa dịu trong vùng được chọn."],["Gió Thanh Phong","💨","Điều tiết luồng khí và hướng gió, tạo hiệu ứng gió riêng biệt."],["Gió Ngân Phong","💨","Điều tiết luồng khí và hướng gió, tạo hiệu ứng gió riêng biệt."],["Gió Linh Phong","💨","Điều tiết luồng khí và hướng gió, tạo hiệu ứng gió riêng biệt."],["Gió Hộ Phong","💨","Điều tiết luồng khí và hướng gió, tạo hiệu ứng gió riêng biệt."],["Gió Xuân Phong","💨","Điều tiết luồng khí và hướng gió, tạo hiệu ứng gió riêng biệt."],["Gió Tĩnh Phong","💨","Điều tiết luồng khí và hướng gió, tạo hiệu ứng gió riêng biệt."],["Gió Phiêu Phong","💨","Điều tiết luồng khí và hướng gió, tạo hiệu ứng gió riêng biệt."],["Gió Thiên Phong","💨","Điều tiết luồng khí và hướng gió, tạo hiệu ứng gió riêng biệt."],["Gió Long Phong","💨","Điều tiết luồng khí và hướng gió, tạo hiệu ứng gió riêng biệt."],["Gió Bát Diện Phong","💨","Điều tiết luồng khí và hướng gió, tạo hiệu ứng gió riêng biệt."],["Mây Tử Vân","☁️","Ngưng tụ tầng mây, thay đổi sắc thái và độ dày của mây."],["Mây Bạch Vân","☁️","Ngưng tụ tầng mây, thay đổi sắc thái và độ dày của mây."],["Mây Thanh Vân","☁️","Ngưng tụ tầng mây, thay đổi sắc thái và độ dày của mây."],["Mây Huyền Vân","☁️","Ngưng tụ tầng mây, thay đổi sắc thái và độ dày của mây."],["Mây Kim Vân","☁️","Ngưng tụ tầng mây, thay đổi sắc thái và độ dày của mây."],["Mây Tường Vân","☁️","Ngưng tụ tầng mây, thay đổi sắc thái và độ dày của mây."],["Mây Ngũ Sắc Vân","☁️","Ngưng tụ tầng mây, thay đổi sắc thái và độ dày của mây."],["Mây Lưu Vân","☁️","Ngưng tụ tầng mây, thay đổi sắc thái và độ dày của mây."],["Mây Ẩn Vân","☁️","Ngưng tụ tầng mây, thay đổi sắc thái và độ dày của mây."],["Mây Thiên La Vân","☁️","Ngưng tụ tầng mây, thay đổi sắc thái và độ dày của mây."],["Bão Hải Bão","🌪️","Tạo cảnh tượng bão xoáy giả lập, có thể chọn phạm vi và cường độ."],["Bão Vân Bão","🌪️","Tạo cảnh tượng bão xoáy giả lập, có thể chọn phạm vi và cường độ."],["Bão Phong Bạo","🌪️","Tạo cảnh tượng bão xoáy giả lập, có thể chọn phạm vi và cường độ."],["Bão Lôi Bão","🌪️","Tạo cảnh tượng bão xoáy giả lập, có thể chọn phạm vi và cường độ."],["Bão Thủy Bão","🌪️","Tạo cảnh tượng bão xoáy giả lập, có thể chọn phạm vi và cường độ."],["Bão Tinh Bão","🌪️","Tạo cảnh tượng bão xoáy giả lập, có thể chọn phạm vi và cường độ."],["Bão Hộ Bão","🌪️","Tạo cảnh tượng bão xoáy giả lập, có thể chọn phạm vi và cường độ."],["Bão Tĩnh Bão","🌪️","Tạo cảnh tượng bão xoáy giả lập, có thể chọn phạm vi và cường độ."],["Bão Long Bão","🌪️","Tạo cảnh tượng bão xoáy giả lập, có thể chọn phạm vi và cường độ."],["Bão Cửu Thiên Bão","🌪️","Tạo cảnh tượng bão xoáy giả lập, có thể chọn phạm vi và cường độ."],["Sấm Địa Minh Lôi","🌩️","Khơi dậy tiếng sấm vang rền trong hiệu ứng thiên tượng."],["Sấm Cửu Tiêu Lôi","🌩️","Khơi dậy tiếng sấm vang rền trong hiệu ứng thiên tượng."],["Sấm Phục Ma Lôi","🌩️","Khơi dậy tiếng sấm vang rền trong hiệu ứng thiên tượng."],["Sấm Chấn Thiên Lôi","🌩️","Khơi dậy tiếng sấm vang rền trong hiệu ứng thiên tượng."],["Sấm Hổ Khiếu Lôi","🌩️","Khơi dậy tiếng sấm vang rền trong hiệu ứng thiên tượng."],["Sấm Long Ngâm Lôi","🌩️","Khơi dậy tiếng sấm vang rền trong hiệu ứng thiên tượng."],["Sấm Bát Hoang Lôi","🌩️","Khơi dậy tiếng sấm vang rền trong hiệu ứng thiên tượng."],["Sấm Tử Điện Lôi","🌩️","Khơi dậy tiếng sấm vang rền trong hiệu ứng thiên tượng."],["Sấm Kim Cang Lôi","🌩️","Khơi dậy tiếng sấm vang rền trong hiệu ứng thiên tượng."],["Sấm Vạn Quân Lôi","🌩️","Khơi dậy tiếng sấm vang rền trong hiệu ứng thiên tượng."],["Sét Tử Điện","⚡","Phóng ánh chớp huyền ảo, tạo vệt sáng trên bầu trời mô phỏng."],["Sét Bạch Điện","⚡","Phóng ánh chớp huyền ảo, tạo vệt sáng trên bầu trời mô phỏng."],["Sét Kim Điện","⚡","Phóng ánh chớp huyền ảo, tạo vệt sáng trên bầu trời mô phỏng."],["Sét Thanh Điện","⚡","Phóng ánh chớp huyền ảo, tạo vệt sáng trên bầu trời mô phỏng."],["Sét Huyền Điện","⚡","Phóng ánh chớp huyền ảo, tạo vệt sáng trên bầu trời mô phỏng."],["Sét Lưu Quang Điện","⚡","Phóng ánh chớp huyền ảo, tạo vệt sáng trên bầu trời mô phỏng."],["Sét Phá Vân Điện","⚡","Phóng ánh chớp huyền ảo, tạo vệt sáng trên bầu trời mô phỏng."],["Sét Thiên Phạt Điện","⚡","Phóng ánh chớp huyền ảo, tạo vệt sáng trên bầu trời mô phỏng."],["Sét Cửu U Điện","⚡","Phóng ánh chớp huyền ảo, tạo vệt sáng trên bầu trời mô phỏng."],["Sét Vạn Tượng Điện","⚡","Phóng ánh chớp huyền ảo, tạo vệt sáng trên bầu trời mô phỏng."],["Nước Cam Lộ Phổ Chiếu","💧","Điều khiển dòng nước, thủy triều hoặc màn nước theo ý niệm."],["Nước Thủy Kính","💧","Điều khiển dòng nước, thủy triều hoặc màn nước theo ý niệm."],["Nước Hải Triều","💧","Điều khiển dòng nước, thủy triều hoặc màn nước theo ý niệm."],["Nước Long Tuyền","💧","Điều khiển dòng nước, thủy triều hoặc màn nước theo ý niệm."],["Nước Nguyệt Tuyền","💧","Điều khiển dòng nước, thủy triều hoặc màn nước theo ý niệm."],["Nước Băng Vũ","💧","Điều khiển dòng nước, thủy triều hoặc màn nước theo ý niệm."],["Nước Sương Hoa","💧","Điều khiển dòng nước, thủy triều hoặc màn nước theo ý niệm."],["Nước Thủy Mạc","💧","Điều khiển dòng nước, thủy triều hoặc màn nước theo ý niệm."],["Nước Huyền Thủy","💧","Điều khiển dòng nước, thủy triều hoặc màn nước theo ý niệm."],["Nước Cửu Hà Quy Nguyên","💧","Điều khiển dòng nước, thủy triều hoặc màn nước theo ý niệm."],["Mưa đá & sương Băng Tinh Vũ","❄️","Triệu sương, tuyết hoặc băng tinh trong cảnh quan giả lập."],["Mưa đá & sương Hàn Sương","❄️","Triệu sương, tuyết hoặc băng tinh trong cảnh quan giả lập."],["Mưa đá & sương Tuyết Liên","❄️","Triệu sương, tuyết hoặc băng tinh trong cảnh quan giả lập."],["Mưa đá & sương Ngân Tuyết","❄️","Triệu sương, tuyết hoặc băng tinh trong cảnh quan giả lập."],["Mưa đá & sương Bạch Sương","❄️","Triệu sương, tuyết hoặc băng tinh trong cảnh quan giả lập."],["Mưa đá & sương Huyền Băng","❄️","Triệu sương, tuyết hoặc băng tinh trong cảnh quan giả lập."],["Mưa đá & sương Lưu Sương","❄️","Triệu sương, tuyết hoặc băng tinh trong cảnh quan giả lập."],["Mưa đá & sương Ngọc Tuyết","❄️","Triệu sương, tuyết hoặc băng tinh trong cảnh quan giả lập."],["Mưa đá & sương Sương Phủ","❄️","Triệu sương, tuyết hoặc băng tinh trong cảnh quan giả lập."],["Mưa đá & sương Thiên Hoa Tuyết","❄️","Triệu sương, tuyết hoặc băng tinh trong cảnh quan giả lập."],["Cầu vồng & ánh sáng Hồng Nghê","🌈","Hiển hiện quang sắc và cầu vồng sau màn mây mưa."],["Cầu vồng & ánh sáng Tường Quang","🌈","Hiển hiện quang sắc và cầu vồng sau màn mây mưa."],["Cầu vồng & ánh sáng Thất Sắc Thiên Kiều","🌈","Hiển hiện quang sắc và cầu vồng sau màn mây mưa."],["Cầu vồng & ánh sáng Lưu Ly Quang","🌈","Hiển hiện quang sắc và cầu vồng sau màn mây mưa."],["Cầu vồng & ánh sáng Nhật Quang Vũ","🌈","Hiển hiện quang sắc và cầu vồng sau màn mây mưa."],["Cầu vồng & ánh sáng Nguyệt Hoa Vũ","🌈","Hiển hiện quang sắc và cầu vồng sau màn mây mưa."],["Cầu vồng & ánh sáng Tinh Hà Quang","🌈","Hiển hiện quang sắc và cầu vồng sau màn mây mưa."],["Cầu vồng & ánh sáng Vân Quang","🌈","Hiển hiện quang sắc và cầu vồng sau màn mây mưa."],["Cầu vồng & ánh sáng Kim Hồng","🌈","Hiển hiện quang sắc và cầu vồng sau màn mây mưa."],["Cầu vồng & ánh sáng Thiên Quang Phổ Chiếu","🌈","Hiển hiện quang sắc và cầu vồng sau màn mây mưa."],["Điều hòa Tứ Tượng An Hòa","🌤️","Cân bằng mưa, gió, mây và điện trong một hiệu ứng hài hòa."],["Điều hòa Ngũ Hành Điều Vũ","🌤️","Cân bằng mưa, gió, mây và điện trong một hiệu ứng hài hòa."],["Điều hòa Thuận Thời","🌤️","Cân bằng mưa, gió, mây và điện trong một hiệu ứng hài hòa."],["Điều hòa Thanh Thiên","🌤️","Cân bằng mưa, gió, mây và điện trong một hiệu ứng hài hòa."],["Điều hòa Thái Hòa","🌤️","Cân bằng mưa, gió, mây và điện trong một hiệu ứng hài hòa."],["Điều hòa Vạn Tượng","🌤️","Cân bằng mưa, gió, mây và điện trong một hiệu ứng hài hòa."],["Điều hòa Thiên Hòa","🌤️","Cân bằng mưa, gió, mây và điện trong một hiệu ứng hài hòa."],["Điều hòa Phong Vũ Đồng Quy","🌤️","Cân bằng mưa, gió, mây và điện trong một hiệu ứng hài hòa."],["Điều hòa Âm Dương Hợp Khí","🌤️","Cân bằng mưa, gió, mây và điện trong một hiệu ứng hài hòa."],["Điều hòa Càn Khôn Tịnh Hóa","🌤️","Cân bằng mưa, gió, mây và điện trong một hiệu ứng hài hòa."]];
+        function renderLandingSpells(){
+            const grid=document.getElementById("landing-spell-grid");
+            if(!grid || !Array.isArray(CUSTOM_SPELLS)) return;
+            // Danh sách 110 nút đã được ghi trực tiếp vào HTML để luôn hiển thị.
+        }
+        function selectLandingSpell(i){
+            const x=CUSTOM_SPELLS[i]; if(!x)return;
+            document.getElementById("landing-spell-name").value=x[0];
+            document.getElementById("landing-spell-note").value=x[2];
+            document.getElementById("landing-spell-result").textContent=`Đã chọn phép ${i+1}/110: ${x[0]}`;
+        }
+        function castLandingSpell(){
+            const spell=document.getElementById("landing-spell-name").value.trim();
+            const note=document.getElementById("landing-spell-note").value.trim();
+            if(!spell){alert("Hãy chọn một phép trong danh sách hoặc nhập tên phép.");return;}
+            const deity=document.getElementById("landing-weather-deity").value;
+            const scope=document.getElementById("landing-weather-scope").value;
+            const power=document.getElementById("landing-weather-power").value;
+            const item={spell,deity,scope,power,note,time:new Date().toLocaleString("vi-VN")};
+            const history=FEATURE_STORE.get("magicHistory",[]);history.unshift(item);FEATURE_STORE.set("magicHistory",history.slice(0,100));
+            const msg=`Đã triệu thỉnh ${deity} thi triển ${spell} tại ${scope}, cường độ ${power}${note?" – "+note:""}.`;
+            document.getElementById("landing-spell-result").textContent="✨ "+msg;
+            const status=document.getElementById("weather-status");if(status)status.textContent=msg;
+            recordDecree("Triệu thỉnh thần phép",msg);logActivity("Triệu thỉnh: "+spell+" / "+deity);
+        }
+        renderLandingSpells();
+        function selectCustomSpell(i){const spell=CUSTOM_SPELLS[i];if(!spell)return;document.getElementById("custom-spell-name").value=spell[0];document.getElementById("custom-spell-note").value=spell[2];}
+        function renderMagicHistory(){return FEATURE_STORE.get("magicHistory",[]).slice(0,12).map(x=>`<div class="rounded-lg bg-slate-950/70 p-2 text-xs"><b class="text-amber-200">${esc(x.spell)}</b> · ${esc(x.deity)}<p class="text-slate-500">${esc(x.scope)} · Cường độ ${esc(x.power)} · ${esc(x.time)}</p></div>`).join("")||'<p class="text-xs text-slate-500">Chưa có lượt triệu thỉnh nào.</p>';}
+        function castCustomSpell(){const spell=document.getElementById("custom-spell-name").value.trim(),note=document.getElementById("custom-spell-note").value.trim();if(!spell){alert("Hãy chọn một phép hoặc nhập tên phép tùy chỉnh.");return;}const deity=document.getElementById("weather-deity").value,scope=document.getElementById("weather-scope").value,power=document.getElementById("weather-power").value;const item={spell,deity,scope,power,note,time:new Date().toLocaleString("vi-VN")};const h=FEATURE_STORE.get("magicHistory",[]);h.unshift(item);FEATURE_STORE.set("magicHistory",h.slice(0,100));const msg=`Đã triệu thỉnh ${deity} thi triển ${spell} tại ${scope}, cường độ ${power}${note?" – "+note:""}.`;const result=document.getElementById("magic-result");if(result)result.textContent="✨ "+msg;recordDecree("Triệu thỉnh thần phép",msg);logActivity("Triệu thỉnh: "+spell+" / "+deity);const history=document.getElementById("magic-history");if(history)history.innerHTML=renderMagicHistory();}
+        function runMagic(name){const input=document.getElementById("custom-spell-name");if(input)input.value=name;const note=document.getElementById("custom-spell-note");if(note)note.value="Phép nhanh từ bảng điều khiển";castCustomSpell();}
+
+        function filterDecrees(q){const list=FEATURE_STORE.get("decrees",[]),term=q.toLowerCase();const el=document.getElementById("decree-list");if(!el)return;el.innerHTML=list.filter(d=>(d.type+" "+d.detail+" "+d.time).toLowerCase().includes(term)).map(d=>`<div class="rounded-lg bg-slate-900 p-3"><b class="text-amber-200">${esc(d.type)}</b><p class="text-xs text-slate-400">${esc(d.time)} · ${esc(d.detail)}</p></div>`).join("")||'<p class="text-xs text-slate-500">Không có sắc lệnh phù hợp.</p>';}
+        function renderDragons(){const base=["Thanh Long – Đông Phương","Bạch Long – Tây Phương","Xích Long – Nam Phương","Hắc Long – Bắc Phương","Kim Long – Trung Thiên","Ứng Long – Thiên Môn"].map(name=>({name,status:"Trực điện"}));const rows=FEATURE_STORE.get("dragons",base);return rows.map((d,i)=>`<div class="rounded-xl bg-slate-900 p-3 border border-slate-700 flex justify-between gap-2"><div><b class="text-amber-100">🐉 ${esc(d.name)}</b><p class="text-xs text-emerald-300">${esc(d.status)}</p></div><button class="feature-action" onclick="removeDragon(${i})">Xóa</button></div>`).join("");}
+        function addDragon(){const name=document.getElementById("dragon-name").value.trim(),status=document.getElementById("dragon-status").value;if(!name)return;const base=["Thanh Long – Đông Phương","Bạch Long – Tây Phương","Xích Long – Nam Phương","Hắc Long – Bắc Phương","Kim Long – Trung Thiên","Ứng Long – Thiên Môn"].map(name=>({name,status:"Trực điện"}));const a=FEATURE_STORE.get("dragons",base);a.push({name,status});FEATURE_STORE.set("dragons",a.slice(0,100));logActivity("Thêm Long Thần / Thần Tướng: "+name);openFeature("dragons");}
+        function removeDragon(i){const base=["Thanh Long – Đông Phương","Bạch Long – Tây Phương","Xích Long – Nam Phương","Hắc Long – Bắc Phương","Kim Long – Trung Thiên","Ứng Long – Thiên Môn"].map(name=>({name,status:"Trực điện"}));const a=FEATURE_STORE.get("dragons",base);a.splice(i,1);FEATURE_STORE.set("dragons",a);openFeature("dragons");}
+
         function updateFeatureClock(){
             const human = new Date();
             const earthTime = human.toLocaleTimeString("vi-VN",{hour12:false});
@@ -487,7 +1173,42 @@
             if(b)b.textContent=heaven.time;
             if(d)d.textContent=heaven.date+" · 1 giây Thiên Giới = 2 giây Nhân Gian";
         }
-        setInterval(updateFeatureClock,1000);
+
+        // ULTRA 10.0 MAX – dữ liệu mở rộng, lưu cục bộ và giới hạn dung lượng lịch sử.
+        function getAuthorityRank(points) {
+            const tiers=[["Phàm Tiên",0],["Địa Tiên",500],["Thiên Tiên",1500],["Kim Tiên",4000],["Đại La Kim Tiên",10000],["Chuẩn Thánh",25000],["Thánh Nhân",50000],["Thiên Tôn",100000]];
+            return tiers.filter(t=>points>=t[1]).at(-1)[0];
+        }
+        function logActivity(action) {
+            const a=FEATURE_STORE.get("audit",[]);
+            a.unshift({action,time:new Date().toLocaleString("vi-VN")});
+            FEATURE_STORE.set("audit",a.slice(0,150));
+        }
+        function renderAudit(){return FEATURE_STORE.get("audit",[]).map(x=>`<div class="rounded-lg bg-slate-900 p-3"><b class="text-amber-200">${esc(x.action)}</b><p class="text-xs text-slate-500">${esc(x.time)}</p></div>`).join("")||'<p class="text-xs text-slate-500">Chưa có hoạt động được ghi nhận.</p>';}
+        function clearAudit(){if(confirm("Xóa nhật ký hoạt động?")){FEATURE_STORE.set("audit",[]);document.getElementById("audit-list").innerHTML=renderAudit();}}
+        function renderMissions(){return FEATURE_STORE.get("missions",[]).map((m,i)=>`<div class="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-slate-900 p-3"><div><b class="${m.done?'text-emerald-300':'text-amber-100'}">${m.done?'✓':'○'} ${esc(m.name)}</b><p class="text-xs text-slate-500">Thưởng: ${Number(m.reward).toLocaleString("vi-VN")} điểm</p></div>${m.done?'<span class="text-xs text-emerald-300">Đã nhận</span>':`<button class="feature-action" onclick="completeMission(${i})">Hoàn thành</button>`}</div>`).join("")||'<p class="text-xs text-slate-500">Chưa có nhiệm vụ. Hãy tạo nhiệm vụ đầu tiên.</p>';}
+        function addMission(){const name=document.getElementById("mission-input").value.trim(),reward=Math.max(1,Math.min(1000000,Number(document.getElementById("mission-reward").value)||100));if(!name)return;const a=FEATURE_STORE.get("missions",[]);a.unshift({name,reward,done:false});FEATURE_STORE.set("missions",a.slice(0,100));logActivity("Tạo nhiệm vụ: "+name);openFeature("missions");}
+        function completeMission(i){const a=FEATURE_STORE.get("missions",[]);if(!a[i]||a[i].done)return;a[i].done=true;FEATURE_STORE.set("missions",a);const pts=FEATURE_STORE.get("authorityPoints",0)+Number(a[i].reward);FEATURE_STORE.set("authorityPoints",pts);logActivity("Hoàn thành nhiệm vụ: "+a[i].name+" (+"+a[i].reward+" điểm)");openFeature("missions");}
+        function selectRealm(realm,area){const value=realm+" – "+area;FEATURE_STORE.set("selectedRealm",value);logActivity("Chọn khu vực: "+value);const el=document.getElementById("realm-selection");if(el)el.textContent="Khu vực đang chọn: "+value;}
+        function renderEvents(){return FEATURE_STORE.get("events",[]).map((e,i)=>`<div class="rounded-lg bg-slate-900 p-3 flex justify-between gap-2"><div><b class="text-amber-200">${esc(e.name)}</b><p class="text-xs text-slate-500">${esc(e.date)}</p></div><button class="feature-action" onclick="removeEvent(${i})">Xóa</button></div>`).join("")||'<p class="text-xs text-slate-500">Chưa có sự kiện.</p>';}
+        function addEvent(){const date=document.getElementById("event-date").value,name=document.getElementById("event-name").value.trim();if(!date||!name)return;const a=FEATURE_STORE.get("events",[]);a.push({date,name});a.sort((x,y)=>x.date.localeCompare(y.date));FEATURE_STORE.set("events",a.slice(0,150));logActivity("Thêm sự kiện: "+name);openFeature("events");}
+        function removeEvent(i){const a=FEATURE_STORE.get("events",[]);a.splice(i,1);FEATURE_STORE.set("events",a);openFeature("events");}
+        function roleDescription(role){return ({ "Ngọc Đế":"Toàn quyền giao diện: quản lý hồ sơ, nhiệm vụ, dữ liệu, bảo vật và cấu hình.", "Thiên Tướng":"Quản lý nhiệm vụ, sự kiện, Long Thần và ghi nhận hoạt động.", "Tiên Quan":"Xem thông tin, lịch sự kiện và thông báo; quyền quản trị giới hạn."})[role]||"";}
+        function setRole(role){FEATURE_STORE.set("role",role);const d=document.getElementById("role-description");if(d)d.textContent=roleDescription(role);logActivity("Đổi vai trò mô phỏng: "+role);}
+        function exportBackup(){const data={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith("cthl_"))data[k]=localStorage.getItem(k);}const blob=new Blob([JSON.stringify({app:"Cung Trời Hóa Lạc ULTRA 10.0",version:1,exportedAt:new Date().toISOString(),data},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="cthl-ultra-backup-"+new Date().toISOString().slice(0,10)+".json";a.click();URL.revokeObjectURL(url);logActivity("Xuất bản sao lưu dữ liệu");const status=document.getElementById("backup-status");if(status)status.textContent="Đã tạo tệp sao lưu JSON.";}
+        function importBackup(event){const file=event.target.files?.[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const parsed=JSON.parse(reader.result);if(!parsed.data||typeof parsed.data!=="object")throw Error("invalid");let count=0;for(const [k,v] of Object.entries(parsed.data)){if(k.startsWith("cthl_")&&typeof v==="string"){localStorage.setItem(k,v);count++;}}logActivity("Khôi phục dữ liệu ("+count+" mục)");document.getElementById("backup-status").textContent="Đã khôi phục "+count+" mục. Tải lại trang để đồng bộ toàn bộ giao diện."; }catch{document.getElementById("backup-status").textContent="Tệp không hợp lệ hoặc không đúng định dạng sao lưu.";}};reader.readAsText(file);}
+        function searchRecords(q){q=q.toLowerCase().trim();if(!q)return [];const groups=[["Sắc lệnh",FEATURE_STORE.get("decrees",[]).map(x=>x.type+" "+x.detail)],["Thông báo",FEATURE_STORE.get("notices",[]).map(x=>x.text)],["Nhiệm vụ",FEATURE_STORE.get("missions",[]).map(x=>x.name)],["Bảo vật",FEATURE_STORE.get("treasures",[]).map(x=>x.name)],["Sự kiện",FEATURE_STORE.get("events",[]).map(x=>x.name)]];return groups.flatMap(([label,items])=>items.filter(x=>String(x).toLowerCase().includes(q)).map(x=>({label,text:x}))).slice(0,30);}
+        function searchAll(q){const el=document.getElementById("feature-search-results");if(!el)return;const rows=searchRecords(q);el.innerHTML=rows.map(x=>`<div class="rounded-lg bg-slate-900 p-3"><small class="text-amber-300">${x.label}</small><p>${esc(x.text)}</p></div>`).join("")||'<p class="text-xs text-slate-500">Không tìm thấy kết quả phù hợp.</p>';}
+        function globalSearch(){const q=document.getElementById("global-search-input").value,el=document.getElementById("global-search-results");const rows=searchRecords(q);el.innerHTML=rows.map(x=>`<div class="py-1"><b class="text-amber-200">${x.label}:</b> ${esc(x.text)}</div>`).join("")||'<span>Nhập từ khóa để tìm trong dữ liệu đã lưu.</span>';logActivity("Tìm kiếm toàn hệ thống: "+q);}
+        function renderTreasures(){return FEATURE_STORE.get("treasures",[]).map((t,i)=>`<div class="rounded-lg bg-slate-900 p-3 flex justify-between gap-2"><div><b class="text-amber-200">💎 ${esc(t.name)}</b><p class="text-xs text-slate-400">Cấp ${t.level} · ${Number(t.value).toLocaleString("vi-VN")} điểm · Chủ sở hữu: ${esc(t.owner||"Chưa chỉ định")}</p></div><button class="feature-action" onclick="removeTreasure(${i})">Xóa</button></div>`).join("")||'<p class="text-xs text-slate-500">Chưa có bảo vật tùy chỉnh.</p>';}
+        function addTreasure(){const name=document.getElementById("treasure-name").value.trim();if(!name)return;const a=FEATURE_STORE.get("treasures",[]);a.unshift({name,owner:document.getElementById("treasure-owner").value.trim(),level:Math.max(1,Number(document.getElementById("treasure-level").value)||1),value:Math.max(0,Number(document.getElementById("treasure-value").value)||0)});FEATURE_STORE.set("treasures",a.slice(0,200));logActivity("Thêm bảo vật: "+name);openFeature("treasureplus");}
+        function removeTreasure(i){const a=FEATURE_STORE.get("treasures",[]);a.splice(i,1);FEATURE_STORE.set("treasures",a);openFeature("treasureplus");}
+        function setAccent(v){const colors={gold:"#eab308",cyan:"#22d3ee",violet:"#a78bfa"};document.documentElement.style.setProperty("--ultra-accent",colors[v]||colors.gold);FEATURE_STORE.set("accent",v);logActivity("Đổi tông màu: "+v);}
+        function toggleMotion(on){FEATURE_STORE.set("reducedMotion",on);document.documentElement.classList.toggle("reduced-motion",on);logActivity("Cập nhật hiệu ứng chuyển động");}
+        function applySavedTheme(){const v=FEATURE_STORE.get("accent","gold");const colors={gold:"#eab308",cyan:"#22d3ee",violet:"#a78bfa"};document.documentElement.style.setProperty("--ultra-accent",colors[v]||colors.gold);if(FEATURE_STORE.get("reducedMotion",false))document.documentElement.classList.add("reduced-motion");}
+
+        applySavedTheme();
+        // Đồng hồ phân khu dùng chung bộ cập nhật chính; không tạo interval thứ hai.
 
     </script>
 </body>
