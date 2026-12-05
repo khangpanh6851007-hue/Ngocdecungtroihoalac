@@ -1,77 +1,59 @@
-# Cung Trời Hóa Lạc – Thiên Đình Ultra 3.1
+# ULTRA V10 MEGA — Thiên Giới Số
 
-Ứng dụng web giao diện tiếng Việt mô phỏng cổng quản trị Thiên Đình, xây dựng bằng HTML, CSS và JavaScript thuần.
+**Phiên bản tài liệu: GitHub 2026**
 
-## Giới thiệu
+Website giao diện tĩnh được xây dựng bằng HTML, CSS và JavaScript, có thể triển khai bằng GitHub Pages.
 
-**Thiên Đình Ultra 3.1** có giao diện phong cách đen – vàng, hiệu ứng sao băng và bố cục thích ứng với điện thoại, máy tính bảng và máy tính.
+## Tính năng hiện có
 
-## Tính năng
+- Giao diện ULTRA V10 MEGA theo phong cách Thiên Giới Số.
+- Khu vực tài khoản và giao diện quản trị phía trình duyệt.
+- Các khu vực chức năng và tiện ích được tích hợp trong `index.html`.
+- ULTRA CORE • V8+: quản lý nhiệm vụ, theo dõi thói quen và đồng hồ tập trung.
+- Hỗ trợ bố cục responsive cho điện thoại và máy tính.
+- Lưu một số dữ liệu bằng `localStorage` trên thiết bị/trình duyệt.
 
-- Màn hình đăng nhập quản lý với một tài khoản được cấu hình sẵn trong mã nguồn.
-- Bảng điều khiển Thiên Đình.
-- Danh sách 195 quốc gia: tìm kiếm, chọn tất cả và bỏ chọn.
-- Các nút phép thuật mô phỏng: mưa, gió, bão và sấm sét.
-- Ban hành sắc lệnh mô phỏng cho các quốc gia đã chọn.
-- 12 phân khu chức năng:
-  1. Hồ sơ Ngọc Đế.
-  2. Đại Điện Thiên Đình.
-  3. Lịch Thiên Giới.
-  4. Đồng hồ Thiên Mệnh.
-  5. Sổ ghi sắc lệnh.
-  6. Bản đồ Tam Giới (minh họa).
-  7. Hệ thống Long Thần.
-  8. Bảng điều khiển thần phép.
-  9. Bảng xếp hạng thần tiên (dữ liệu mẫu).
-  10. Kho báu Thiên Đình (danh mục mẫu).
-  11. Thông báo Thiên Đình.
-  12. Trung tâm bảo mật.
-- Đồng hồ Nhân Gian lấy thời gian từ thiết bị.
-- Đồng hồ Thiên Giới sử dụng thiên lịch giả tưởng riêng: 1 giây Thiên Giới tương đương 2 giây Nhân Gian; lịch mô phỏng có 12 tháng, mỗi tháng 30 ngày.
-- Một số dữ liệu như hồ sơ, ghi chú lịch, sắc lệnh và thông báo được lưu trong `localStorage` của trình duyệt.
+## Cấu trúc repository
 
-## Chạy ứng dụng trên máy
+```text
+.
+├── index.html
+├── manifest.webmanifest
+├── README.md
+└── .github/
+    └── workflows/
+        └── deploy.yml
+```
 
-1. Tải hoặc clone repository.
-2. Đặt file HTML của phiên bản muốn chạy thành `index.html` ở thư mục gốc.
-3. Mở `index.html` bằng trình duyệt hiện đại.
+> Đặt `index.html` ở thư mục gốc của repository. Nếu website sử dụng thêm biểu tượng, ảnh, tệp JavaScript/CSS hoặc service worker riêng, hãy đưa các tệp đó vào repository và giữ đúng đường dẫn tương đối mà `index.html` đang tham chiếu.
 
-Không cần cài đặt Node.js hoặc chạy backend cho bản demo tĩnh này.
+## Triển khai GitHub Pages
 
-## Đưa lên GitHub Pages
-
-1. Tạo repository trên GitHub.
-2. Tải mã nguồn ứng dụng lên repository.
-3. Đảm bảo file trang chính có tên **`index.html`** và nằm ở thư mục gốc.
+1. Tạo hoặc mở repository GitHub.
+2. Đưa `index.html`, `manifest.webmanifest` (nếu dùng), `README.md` và thư mục `.github/workflows/` vào nhánh `main`.
+3. Đảm bảo workflow nằm chính xác tại `.github/workflows/deploy.yml`.
 4. Mở **Settings → Pages**.
-5. Trong phần **Build and deployment**, chọn **Deploy from a branch**.
-6. Chọn nhánh `main` và thư mục `/(root)`, sau đó nhấn **Save**.
-7. Chờ GitHub Pages triển khai và mở đường dẫn được hiển thị trong mục Pages.
+5. Trong **Build and deployment → Source**, chọn **GitHub Actions**.
+6. Push thay đổi lên nhánh `main`, hoặc chạy thủ công workflow **Deploy ULTRA V10 MEGA to GitHub Pages** trong tab **Actions**.
+7. Chờ workflow hoàn tất; URL website được hiển thị trong job triển khai và phần Pages của repository.
 
-> Nếu giữ tên file là `cung-troi-hoa-lac-ultra-3.1.html`, GitHub Pages vẫn có thể phục vụ file đó theo đường dẫn riêng, nhưng trang chủ repository sẽ cần một `index.html`.
+## Kiểm tra trước khi phát hành
 
-## Công nghệ sử dụng
+- Mở website sau khi triển khai và kiểm tra trên điện thoại lẫn máy tính.
+- Kiểm tra các liên kết, manifest, biểu tượng, service worker và mọi tài nguyên phụ thuộc.
+- Kiểm tra tab **Actions** nếu triển khai thất bại.
+- Không đưa mật khẩu, token, khóa API hoặc dữ liệu riêng tư vào mã nguồn công khai.
 
-- HTML5
-- CSS3
-- JavaScript
-- Tailwind CSS qua CDN
-- Google Fonts: Cinzel và Inter
-- `localStorage` để lưu một số dữ liệu cục bộ
+## Lưu ý bảo mật và dữ liệu
 
-Ứng dụng dùng CDN cho Tailwind CSS và Google Fonts; cần kết nối Internet để tải các tài nguyên này. Có thể cần điều chỉnh nếu muốn đóng gói chạy hoàn toàn ngoại tuyến.
+Phiên bản giao diện tĩnh này không tự cung cấp backend an toàn. Việc ẩn nút quản trị hoặc kiểm tra vai trò trong JavaScript phía trình duyệt **không** thay thế xác thực và phân quyền phía máy chủ. Dữ liệu `localStorage` nằm trên trình duyệt hiện tại, có thể bị người dùng hoặc mã chạy cùng origin đọc/sửa và không tự đồng bộ giữa các thiết bị.
 
-## Lưu ý quan trọng về bảo mật
+Không dùng dữ liệu cục bộ làm nguồn xác thực cho điểm, chức danh, quyền Thiên Tôn hoặc quyền quản trị quan trọng. Muốn bảo vệ các dữ liệu đó, cần backend, xác thực phía máy chủ, kiểm tra quyền ở mỗi thao tác và cơ sở dữ liệu có kiểm soát truy cập.
 
-Đây là bản demo frontend tĩnh. Kiểm tra đăng nhập được thực hiện trong JavaScript phía trình duyệt; vì vậy **không thể xem đây là cơ chế xác thực an toàn**. Người có quyền truy cập mã nguồn có thể đọc hoặc thay đổi logic đăng nhập.
+## GitHub Actions workflow
 
-Không sử dụng bản này để bảo vệ dữ liệu nhạy cảm hoặc làm cổng quản trị thực tế. Nếu triển khai công khai, hãy chuyển xác thực và phân quyền sang backend, lưu mật khẩu bằng phương pháp băm an toàn, và không đưa thông tin đăng nhập vào mã nguồn công khai.
+Workflow tại `.github/workflows/deploy.yml` triển khai nội dung tĩnh ở thư mục gốc lên GitHub Pages khi có push vào `main`, đồng thời hỗ trợ chạy thủ công (`workflow_dispatch`). Workflow cấp các quyền tối thiểu cần cho quy trình Pages: `contents: read`, `pages: write` và `id-token: write`.
 
-Dữ liệu `localStorage` chỉ nằm trên trình duyệt và thiết bị hiện tại; không tự đồng bộ giữa người dùng hoặc thiết bị. Các hiệu ứng thời tiết, sắc lệnh và bản đồ Tam Giới chỉ là mô phỏng trong ứng dụng, không điều khiển thời tiết thật hay dịch vụ bên ngoài.
+---
 
-## Phiên bản
-
-- **Tên:** Cung Trời Hóa Lạc – Thiên Đình Ultra
-- **Phiên bản:** 3.1
-- **Định dạng:** Ứng dụng web tĩnh
-- **Ngôn ngữ giao diện:** Tiếng Việt
+Tài liệu triển khai được soạn cho GitHub Pages năm 2026. Kiểm tra hướng dẫn GitHub hiện hành nếu nền tảng thay đổi.
