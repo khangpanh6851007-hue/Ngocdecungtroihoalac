@@ -1,30 +1,22 @@
 # Cung Trời Hóa Lạc
 
-Website quản trị giao diện **Cung Trời Hóa Lạc – ULTRA 10.0 · Celestial Sovereign Edition**.
+Website tĩnh giao diện quản trị **Cung Trời Hóa Lạc – ULTRA 10.0**.
 
-## Website
+## Cấu trúc
 
-https://khangpanh6851007-hue.github.io/Conthinhnocuangocde/
+- `index.html` — trang web chính.
+- `.github/workflows/deploy.yml` — tự động triển khai lên GitHub Pages.
 
-## Triển khai GitHub Pages
+## Đưa website lên GitHub Pages
 
-1. Đặt tệp trang chủ của website là `index.html` tại thư mục gốc repository.
-2. Đặt workflow triển khai tại `.github/workflows/deploy.yml`.
-3. Trên GitHub, mở **Settings → Pages**.
-4. Trong **Build and deployment**, chọn **GitHub Actions**.
-5. Đẩy các thay đổi lên nhánh `main`. Workflow sẽ tự động triển khai website lên GitHub Pages.
+1. Đặt `index.html` ở thư mục gốc của repository.
+2. Đặt workflow này tại `.github/workflows/deploy.yml`.
+3. Đẩy các thay đổi lên nhánh `main`.
+4. Mở **Settings → Pages** và chọn **GitHub Actions** làm nguồn triển khai.
+5. Theo dõi trạng thái tại tab **Actions**. Khi workflow hoàn tất, GitHub Pages sẽ cung cấp địa chỉ website.
 
-## Cấu trúc tệp
+Workflow được kích hoạt khi có `push` lên nhánh `main` hoặc khi chạy thủ công bằng `workflow_dispatch`.
 
-```text
-.
-├── index.html
-├── README.md
-└── .github/
-    └── workflows/
-        └── deploy.yml
-```
+## Cập nhật website
 
-## Ghi chú
-
-Workflow sử dụng GitHub Pages Actions để tải artifact và triển khai website tĩnh. Không cần bước build riêng cho trang HTML thuần.
+Chỉnh sửa `index.html`, sau đó commit và push lên `main`. GitHub Actions sẽ tự động triển khai phiên bản mới.
